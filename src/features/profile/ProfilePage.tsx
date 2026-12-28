@@ -1,16 +1,35 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { LogOut, Mail, ShieldCheck, ShieldAlert } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import { useTheme, type Theme } from '@/hooks/useTheme';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { useAuth } from '@/features/auth/AuthContext';
+import { signOutUser } from '@/features/auth/authService';
 
 const THEMES: Theme[] = ['dark', 'light', 'system'];
 
 export function ProfilePage() {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const { theme, setTheme } = useTheme();
   const { preference, setPreference } = useReducedMotion();
+  const { user, authEnabled } = useAuth();
 
   const lang = i18n.language.startsWith('pl') ? 'pl' : 'en';
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleSignOut() {
+    setSigningOut(true);
+    try {
+      await signOutUser();
+      navigate('/', { replace: true });
+    } catch {
+      setSigningOut(false);
+    }
+  }
 
   return (
     <div className="space-y-6 animate-fade-up">
@@ -21,12 +40,67 @@ export function ProfilePage() {
         <p className="text-muted mt-1">{t('profile.subtitle')}</p>
       </div>
 
+      {/* Konto */}
+      {authEnabled && user && (
+        <Card className="space-y-4">
+          <h2 className="font-display text-lg font-bold">
+            {t('profile.account')}
+          </h2>
+
+          <div className="flex items-center gap-3">
+            <div className="h-12 w-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold text-lg shrink-0">
+              {(user.displayName?.[0] || user.email?.[0] || '?').toUpperCase()}
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="font-medium truncate">
+                {user.displayName || t('auth.anonymous')}
+              </p>
+              <p className="text-sm text-muted flex items-center gap-1.5 truncate">
+                <Mail size={13} />
+                {user.email}
+              </p>
+            </div>
+          </div>
+
+          {user.emailVerified ? (
+            <p className="flex items-center gap-1.5 text-xs text-success">
+              <ShieldCheck size={14} />
+              {t('profile.emailVerified')}
+            </p>
+          ) : (
+            <p className="flex items-center gap-1.5 text-xs text-muted">
+              <ShieldAlert size={14} />
+              {t('profile.emailNotVerified')}
+            </p>
+          )}
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleSignOut}
+            disabled={signingOut}
+          >
+            <LogOut size={14} />
+            {t('auth.signOut')}
+          </Button>
+        </Card>
+      )}
+
+      {!authEnabled && (
+        <Card>
+          <h2 className="font-display text-lg font-bold">
+            {t('profile.account')}
+          </h2>
+          <p className="text-sm text-muted mt-1">{t('auth.demo.body')}</p>
+        </Card>
+      )}
+
+      {/* Wygląd */}
       <Card className="space-y-4">
         <h2 className="font-display text-lg font-bold">
           {t('profile.appearance')}
         </h2>
 
-        {/* Motyw */}
         <div>
           <p className="text-sm font-medium mb-2">{t('profile.theme')}</p>
           <div className="grid grid-cols-3 gap-2">
@@ -57,7 +131,6 @@ export function ProfilePage() {
           </div>
         </div>
 
-        {/* Język */}
         <div>
           <p className="text-sm font-medium mb-2">{t('profile.language')}</p>
           <div className="grid grid-cols-2 gap-2">
@@ -83,6 +156,7 @@ export function ProfilePage() {
         </div>
       </Card>
 
+      {/* Ruch */}
       <Card className="space-y-3">
         <h2 className="font-display text-lg font-bold">
           {t('profile.motion')}
@@ -118,17 +192,8 @@ export function ProfilePage() {
         </div>
       </Card>
 
-      <Card>
-        <h2 className="font-display text-lg font-bold">
-          {t('profile.account')}
-        </h2>
-        <p className="text-sm text-muted mt-1">
-          {t('profile.accountHint')}
-        </p>
-      </Card>
-
       <p className="text-xs text-muted pt-2">
-        {t('profile.version')}: v0.1.0
+        {t('profile.version')}: v0.2.0
       </p>
     </div>
   );
