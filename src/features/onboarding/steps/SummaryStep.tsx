@@ -53,15 +53,17 @@ function SummaryRow({
 export function SummaryStep({ draft, jumpToStep }: StepProps) {
   const { t } = useTranslation();
 
-  const experienceLabel =
-    EXPERIENCE_OPTIONS.find((o) => o.value === draft.experienceLevel)?.labelKey;
-  const durationLabel =
-    DURATION_OPTIONS.find((o) => o.value === draft.preferredDuration)?.labelKey;
-  const timeOfDayLabel =
-    TIME_OF_DAY_OPTIONS.find((o) => o.value === draft.preferredTime)?.labelKey;
+  const experienceLabel = EXPERIENCE_OPTIONS.find(
+    (o) => o.value === draft.experienceLevel
+  )?.labelKey;
+  const timeOfDayLabel = TIME_OF_DAY_OPTIONS.find(
+    (o) => o.value === draft.preferredTime
+  )?.labelKey;
 
   const goalsText = joinLabels(
-    GOAL_OPTIONS.filter((o) => draft.goals.includes(o.value)).map((o) => t(o.labelKey))
+    GOAL_OPTIONS.filter((o) => draft.goals.includes(o.value)).map((o) =>
+      t(o.labelKey)
+    )
   );
 
   const locationsText = joinLabels(
@@ -71,9 +73,9 @@ export function SummaryStep({ draft, jumpToStep }: StepProps) {
   );
 
   const equipmentText = joinLabels(
-    EQUIPMENT_OPTIONS.filter((o) =>
-      draft.equipment.includes(o.value)
-    ).map((o) => t(o.labelKey))
+    EQUIPMENT_OPTIONS.filter((o) => draft.equipment.includes(o.value)).map(
+      (o) => t(o.labelKey)
+    )
   );
 
   const daysText = joinLabels(
@@ -81,6 +83,14 @@ export function SummaryStep({ draft, jumpToStep }: StepProps) {
       t(o.labelKey)
     )
   );
+
+  // Sprawdzenie czy duration jest w opcjach (żeby uniknąć wyświetlania nieznanej wartości)
+  const durationOption = DURATION_OPTIONS.find(
+    (o) => o.value === draft.preferredDuration
+  );
+  const durationText = durationOption
+    ? `${durationOption.value} ${t('onboarding.time.minutesSuffix')}`
+    : '—';
 
   return (
     <div className="space-y-6">
@@ -116,9 +126,7 @@ export function SummaryStep({ draft, jumpToStep }: StepProps) {
         />
         <SummaryRow
           label={t('onboarding.time.shortLabel')}
-          value={`${daysText} · ${
-            draft.preferredDuration ?? '—'
-          } ${t('onboarding.time.minutesSuffix')} · ${
+          value={`${daysText} · ${durationText} · ${
             timeOfDayLabel ? t(timeOfDayLabel) : '—'
           }`}
           onEdit={() => jumpToStep(5)}
