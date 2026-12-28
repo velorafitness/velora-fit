@@ -2,10 +2,12 @@ import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { ProtectedRoute } from '@/components/routing/ProtectedRoute';
 import { PublicOnlyRoute } from '@/components/routing/PublicOnlyRoute';
+import { OnboardingGate } from '@/components/routing/OnboardingGate';
 import { LandingPage } from '@/features/landing/LandingPage';
 import { LoginPage } from '@/features/auth/LoginPage';
 import { RegisterPage } from '@/features/auth/RegisterPage';
 import { ResetPasswordPage } from '@/features/auth/ResetPasswordPage';
+import { OnboardingPage } from '@/features/onboarding/OnboardingPage';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { WorkoutsPage } from '@/features/workouts/WorkoutsPage';
 import { DiscoverPage } from '@/features/discover/DiscoverPage';
@@ -45,11 +47,23 @@ export function AppRouter() {
           }
         />
 
-        {/* Chronione (jeśli auth skonfigurowany) */}
+        {/* Onboarding — wymaga auth, ale nie jest gated (można wejść zawsze) */}
+        <Route
+          path="/onboarding"
+          element={
+            <ProtectedRoute>
+              <OnboardingPage />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Chronione + wymaga ukończonego onboardingu */}
         <Route
           element={
             <ProtectedRoute>
-              <AppLayout />
+              <OnboardingGate>
+                <AppLayout />
+              </OnboardingGate>
             </ProtectedRoute>
           }
         >
