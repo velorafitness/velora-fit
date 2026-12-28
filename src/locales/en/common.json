@@ -1,0 +1,68 @@
+{
+  "nav": {
+    "home": "Home",
+    "workouts": "Workouts",
+    "discover": "Discover",
+    "progress": "Progress",
+    "profile": "Profile"
+  },
+  "landing": {
+    "brand": "VELORA",
+    "slogan": "Your progress starts today.",
+    "start": "Get started",
+    "previewNote": "This is v0.1. More modules coming soon."
+  },
+  "dashboard": {
+    "greetingMorning": "Good morning",
+    "greetingDay": "Hello",
+    "greetingEvening": "Good evening",
+    "headline": "Time to grow.",
+    "subline": "Small steps matter.",
+    "placeholderTitle": "Dashboard under construction",
+    "placeholderBody": "Next workout, streak, XP and shortcuts will appear here."
+  },
+  "workouts": {
+    "title": "Workouts",
+    "subtitle": "Plans, routines and exercises.",
+    "placeholderTitle": "Workouts section under construction",
+    "placeholderBody": "Coming soon: ready plans, generator and custom routines."
+  },
+  "discover": {
+    "title": "Discover",
+    "subtitle": "Exercise library, technique and knowledge.",
+    "placeholderTitle": "Discover section under construction",
+    "placeholderBody": "Coming soon: exercise library, articles and search."
+  },
+  "progress": {
+    "title": "Progress",
+    "subtitle": "Consistency, history and achievements.",
+    "placeholderTitle": "Progress section under construction",
+    "placeholderBody": "Coming soon: charts, calendar, history and achievements."
+  },
+  "profile": {
+    "title": "Profile",
+    "subtitle": "Appearance and language settings.",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeDark": "Dark",
+    "themeLight": "Light",
+    "themeSystem": "System",
+    "language": "Language",
+    "languagePl": "Polski",
+    "languageEn": "English",
+    "motion": "Motion and animation",
+    "reduceMotion": "Reduce motion",
+    "reduceMotionHint": "Disables animations and transitions.",
+    "reduceMotionFollowSystem": "Follow system",
+    "reduceMotionOn": "Always reduce",
+    "reduceMotionOff": "Never reduce",
+    "version": "Version",
+    "account": "Account",
+    "accountHint": "Sign in will appear in the next stage."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This address does not exist in the app.",
+    "back": "Back to start"
+  }
+}
