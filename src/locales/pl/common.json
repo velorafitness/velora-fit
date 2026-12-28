@@ -10,7 +10,10 @@
     "brand": "VELORA",
     "slogan": "Twój rozwój zaczyna się dzisiaj.",
     "start": "Rozpocznij",
-    "previewNote": "To jest v0.1. Kolejne moduły pojawią się wkrótce."
+    "continue": "Kontynuuj",
+    "haveAccount": "Mam już konto?",
+    "signIn": "Zaloguj się",
+    "previewNote": "To jest v0.2. Kolejne moduły pojawią się wkrótce."
   },
   "dashboard": {
     "greetingMorning": "Dzień dobry",
@@ -41,7 +44,7 @@
   },
   "profile": {
     "title": "Profil",
-    "subtitle": "Ustawienia wyglądu i języka.",
+    "subtitle": "Ustawienia konta, wyglądu i języka.",
     "appearance": "Wygląd",
     "theme": "Motyw",
     "themeDark": "Ciemny",
@@ -58,7 +61,76 @@
     "reduceMotionOff": "Nigdy nie ograniczaj",
     "version": "Wersja",
     "account": "Konto",
-    "accountHint": "Logowanie pojawi się w kolejnym etapie."
+    "emailVerified": "E-mail zweryfikowany",
+    "emailNotVerified": "E-mail niezweryfikowany"
+  },
+  "auth": {
+    "anonymous": "Użytkownik",
+    "signOut": "Wyloguj się",
+    "login": {
+      "title": "Zaloguj się",
+      "subtitle": "Witaj z powrotem.",
+      "email": "E-mail",
+      "password": "Hasło",
+      "submit": "Zaloguj się",
+      "submitting": "Logowanie...",
+      "noAccount": "Nie masz konta?",
+      "createAccount": "Załóż konto",
+      "forgotPassword": "Nie pamiętasz hasła?",
+      "or": "lub",
+      "google": "Kontynuuj z Google"
+    },
+    "register": {
+      "title": "Załóż konto",
+      "subtitle": "Zacznijmy od podstaw.",
+      "name": "Imię lub pseudonim",
+      "namePlaceholder": "Jak mamy Cię nazywać?",
+      "email": "E-mail",
+      "password": "Hasło",
+      "passwordHint": "Minimum 6 znaków.",
+      "submit": "Utwórz konto",
+      "submitting": "Tworzenie konta...",
+      "hasAccount": "Masz już konto?",
+      "login": "Zaloguj się",
+      "or": "lub",
+      "google": "Zarejestruj się z Google",
+      "terms": "Akceptuję regulamin i politykę prywatności."
+    },
+    "reset": {
+      "title": "Reset hasła",
+      "subtitle": "Wyślemy link na Twój e-mail.",
+      "email": "E-mail",
+      "submit": "Wyślij link",
+      "submitting": "Wysyłanie...",
+      "success": "Link wysłany. Sprawdź skrzynkę.",
+      "backToLogin": "Wróć do logowania"
+    },
+    "verifyEmail": {
+      "title": "Zweryfikuj swój e-mail",
+      "body": "Wysłaliśmy link weryfikacyjny. Kliknij go, aby potwierdzić adres.",
+      "resend": "Wyślij ponownie",
+      "resent": "Wysłano ponownie.",
+      "iVerified": "Już zweryfikowałem",
+      "dismiss": "Później"
+    },
+    "demo": {
+      "title": "Tryb demo",
+      "body": "Logowanie nie jest skonfigurowane w tym środowisku. Aplikacja działa w trybie demo."
+    },
+    "errors": {
+      "emailInUse": "Ten e-mail jest już zarejestrowany.",
+      "invalidEmail": "Nieprawidłowy adres e-mail.",
+      "weakPassword": "Hasło jest zbyt słabe.",
+      "userNotFound": "Nie znaleziono konta z tym e-mailem.",
+      "wrongPassword": "Nieprawidłowy e-mail lub hasło.",
+      "tooManyRequests": "Zbyt wiele prób. Spróbuj ponownie za chwilę.",
+      "networkError": "Brak połączenia. Sprawdź internet.",
+      "popupBlocked": "Okno logowania zostało zablokowane. Spróbuj ponownie.",
+      "accountExistsWithDifferent": "Konto z tym e-mailem już istnieje (inna metoda logowania).",
+      "unauthorizedDomain": "Ta domena nie jest autoryzowana w Firebase.",
+      "termsRequired": "Musisz zaakceptować regulamin.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
   },
   "notFound": {
     "title": "Nie znaleziono strony",
