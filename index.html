@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pl" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#8B5CF6" />
+    <meta
+      name="description"
+      content="VELORA FIT — Twój rozwój zaczyna się dzisiaj."
+    />
+    <title>VELORA FIT</title>
+    <script>
+      // Zapobiega mignięciu złego motywu przy pierwszym renderze.
+      (function () {
+        try {
+          var t = localStorage.getItem('velora:theme') || 'dark';
+          var prefersDark = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+          ).matches;
+          var resolved = t === 'system' ? (prefersDark ? 'dark' : 'light') : t;
+          var cl = document.documentElement.classList;
+          cl.toggle('light', resolved === 'light');
+          cl.toggle('dark', resolved === 'dark');
+
+          var rm = localStorage.getItem('velora:reduce-motion');
+          if (rm === 'true' || rm === 'false') {
+            document.documentElement.dataset.reduceMotion = rm;
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
