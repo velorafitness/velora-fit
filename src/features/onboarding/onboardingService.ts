@@ -30,12 +30,10 @@ function buildProfileData(
   return {
     email: auth.email,
     displayName: auth.displayName,
-
-    age: age,
-    heightCm: heightCm,
-    weightKg: weightKg,
+    age,
+    heightCm,
+    weightKg,
     units: data.units,
-
     experienceLevel: (data.experienceLevel ?? 1) as UserProfile['experienceLevel'],
     goals: data.goals,
     workoutLocations: data.workoutLocations,
@@ -43,12 +41,9 @@ function buildProfileData(
     preferredDays: data.preferredDays,
     preferredDuration: (data.preferredDuration ?? 30) as UserProfile['preferredDuration'],
     preferredTime: (data.preferredTime ?? 'anytime') as UserProfile['preferredTime'],
-
     limitationsNote: data.limitationsNote.trim() || undefined,
-
     onboardingCompleted: true,
     onboardingVersion: ONBOARDING_VERSION,
-
     xp: 0,
     level: 1
   };
@@ -65,7 +60,11 @@ export async function saveOnboarding(
   data: OnboardingData
 ): Promise<void> {
   if (!db) {
-    throw new Error('Firestore is not configured');
+    const err = new Error('Firestore is not configured (db is null)') as Error & {
+      code?: string;
+    };
+    err.code = 'firestore-not-configured';
+    throw err;
   }
 
   const ref = doc(db, 'users', ctx.uid);
@@ -87,18 +86,10 @@ export async function saveOnboarding(
   if (isFirstTime) {
     payload.createdAt = serverTimestamp();
   } else {
-    // Zachowaj createdAt i ewentualne pola, których nie znamy (np. przyszłe)
     const existing = snap.data() as Partial<UserProfile>;
-    if (existing.createdAt) {
-      payload.createdAt = existing.createdAt;
-    }
-    // Zachowaj xp / level jeśli już były (nie nadpisuj przy edycji preferencji)
-    if (typeof existing.xp === 'number') {
-      payload.xp = existing.xp;
-    }
-    if (typeof existing.level === 'number') {
-      payload.level = existing.level;
-    }
+    if (existing.createdAt) payload.createdAt = existing.createdAt;
+    if (typeof existing.xp === 'number') payload.xp = existing.xp;
+    if (typeof existing.level === 'number') payload.level = existing.level;
   }
 
   await setDoc(ref, payload, { merge: true });
