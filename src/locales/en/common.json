@@ -256,6 +256,10 @@
     },
     "errors": {
       "permissionDenied": "No write permission. Check Firestore rules.",
+      "firestoreNotReady": "Database is not ready. Check Firebase configuration.",
+      "firestoreNotConfigured": "Database is not configured. Check Firebase settings.",
+      "networkError": "No internet connection.",
+      "sessionExpired": "Session expired. Please sign in again.",
       "generic": "Could not save. Try again."
     }
   },
