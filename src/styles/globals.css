@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design tokens ─────────────────────────────────────────────── */
+:root {
+  /* Dark (domyślny) */
+  --c-bg: 17 16 25;
+  --c-surface: 28 25 39;
+  --c-surface-2: 38 34 52;
+  --c-border: 48 44 62;
+  --c-primary: 139 92 246;
+  --c-accent: 196 181 253;
+  --c-text: 248 247 252;
+  --c-muted: 148 152 170;
+  --c-success: 52 211 153;
+  color-scheme: dark;
+}
+
+html.light {
+  --c-bg: 250 249 255;
+  --c-surface: 255 255 255;
+  --c-surface-2: 245 243 255;
+  --c-border: 228 224 245;
+  --c-primary: 124 58 237;
+  --c-accent: 139 92 246;
+  --c-text: 17 16 25;
+  --c-muted: 107 114 128;
+  --c-success: 16 185 129;
+  color-scheme: light;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────── */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-text font-sans antialiased;
+  overscroll-behavior-y: none;
+  text-rendering: optimizeLegibility;
+}
+
+/* ─── Scrollbar (subtelny) ──────────────────────────────────────── */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-border));
+    border-radius: 8px;
+    border: 2px solid rgb(var(--c-bg));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--c-muted) / 0.5);
+  }
+}
+
+/* ─── Logo animation ────────────────────────────────────────────── */
+@keyframes velora-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes velora-wordmark-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.velora-logo-stroke {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.velora-logo-animated .velora-logo-stroke {
+  animation: velora-draw 1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.velora-logo-animated .velora-logo-wordmark {
+  opacity: 0;
+  animation: velora-wordmark-in 0.45s ease-out 0.75s forwards;
+}
+
+/* ─── Subtle entrance for page content ──────────────────────────── */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.35s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
+}
+
+/* ─── Reduced motion (poszanowanie preferencji + override) ──────── */
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion='false']) *,
+  html:not([data-reduce-motion='false']) *::before,
+  html:not([data-reduce-motion='false']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
