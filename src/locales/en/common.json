@@ -10,7 +10,10 @@
     "brand": "VELORA",
     "slogan": "Your progress starts today.",
     "start": "Get started",
-    "previewNote": "This is v0.1. More modules coming soon."
+    "continue": "Continue",
+    "haveAccount": "Already have an account?",
+    "signIn": "Sign in",
+    "previewNote": "This is v0.2. More modules coming soon."
   },
   "dashboard": {
     "greetingMorning": "Good morning",
@@ -41,7 +44,7 @@
   },
   "profile": {
     "title": "Profile",
-    "subtitle": "Appearance and language settings.",
+    "subtitle": "Account, appearance and language settings.",
     "appearance": "Appearance",
     "theme": "Theme",
     "themeDark": "Dark",
@@ -58,7 +61,76 @@
     "reduceMotionOff": "Never reduce",
     "version": "Version",
     "account": "Account",
-    "accountHint": "Sign in will appear in the next stage."
+    "emailVerified": "Email verified",
+    "emailNotVerified": "Email not verified"
+  },
+  "auth": {
+    "anonymous": "User",
+    "signOut": "Sign out",
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Welcome back.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create account",
+      "forgotPassword": "Forgot password?",
+      "or": "or",
+      "google": "Continue with Google"
+    },
+    "register": {
+      "title": "Create account",
+      "subtitle": "Let's start with the basics.",
+      "name": "Name or nickname",
+      "namePlaceholder": "What should we call you?",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "Minimum 6 characters.",
+      "submit": "Create account",
+      "submitting": "Creating account...",
+      "hasAccount": "Already have an account?",
+      "login": "Sign in",
+      "or": "or",
+      "google": "Sign up with Google",
+      "terms": "I accept the terms of service and privacy policy."
+    },
+    "reset": {
+      "title": "Reset password",
+      "subtitle": "We'll send a link to your email.",
+      "email": "Email",
+      "submit": "Send link",
+      "submitting": "Sending...",
+      "success": "Link sent. Check your inbox.",
+      "backToLogin": "Back to sign in"
+    },
+    "verifyEmail": {
+      "title": "Verify your email",
+      "body": "We sent you a verification link. Click it to confirm your address.",
+      "resend": "Resend",
+      "resent": "Sent again.",
+      "iVerified": "I've verified",
+      "dismiss": "Later"
+    },
+    "demo": {
+      "title": "Demo mode",
+      "body": "Sign in is not configured in this environment. The app runs in demo mode."
+    },
+    "errors": {
+      "emailInUse": "This email is already registered.",
+      "invalidEmail": "Invalid email address.",
+      "weakPassword": "Password is too weak.",
+      "userNotFound": "No account found with this email.",
+      "wrongPassword": "Invalid email or password.",
+      "tooManyRequests": "Too many attempts. Try again later.",
+      "networkError": "No connection. Check your internet.",
+      "popupBlocked": "Sign-in popup was blocked. Try again.",
+      "accountExistsWithDifferent": "An account with this email already exists (different sign-in method).",
+      "unauthorizedDomain": "This domain is not authorized in Firebase.",
+      "termsRequired": "You must accept the terms.",
+      "generic": "Something went wrong. Try again."
+    }
   },
   "notFound": {
     "title": "Page not found",
