@@ -256,6 +256,10 @@
     },
     "errors": {
       "permissionDenied": "Brak uprawnień do zapisu. Sprawdź reguły Firestore.",
+      "firestoreNotReady": "Baza danych nie jest gotowa. Sprawdź konfigurację Firebase.",
+      "firestoreNotConfigured": "Baza danych nie jest skonfigurowana. Sprawdź ustawienia Firebase.",
+      "networkError": "Brak połączenia z internetem.",
+      "sessionExpired": "Sesja wygasła. Zaloguj się ponownie.",
       "generic": "Nie udało się zapisać. Spróbuj ponownie."
     }
   },
