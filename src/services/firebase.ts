@@ -15,12 +15,22 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID as string | undefined
 };
 
+// Diagnostyka — usuń po rozwiązaniu problemu
+console.log('[Firebase] config:', {
+  apiKey: firebaseConfig.apiKey ? 'OK' : 'BRAK',
+  authDomain: firebaseConfig.authDomain,
+  projectId: firebaseConfig.projectId,
+  appId: firebaseConfig.appId ? 'OK' : 'BRAK'
+});
+
 export const firebaseConfigured = Boolean(
   firebaseConfig.apiKey &&
     firebaseConfig.authDomain &&
     firebaseConfig.projectId &&
     firebaseConfig.appId
 );
+
+console.log('[Firebase] firebaseConfigured:', firebaseConfigured);
 
 let app: FirebaseApp | null = null;
 let auth: Auth | null = null;
@@ -38,5 +48,8 @@ if (firebaseConfigured) {
   auth = getAuth(app);
   db = getFirestore(app);
 }
+
+console.log('[Firebase] auth:', auth ? 'OK' : 'null');
+console.log('[Firebase] db:', db ? 'OK' : 'null');
 
 export { app, auth, db };
