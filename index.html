@@ -2,19 +2,42 @@
 <html lang="pl" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Favicon (fix: było /favicon.svg → 404 pod GitHub Pages) -->
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link
+      rel="apple-touch-icon"
+      href="%BASE_URL%apple-touch-icon.png"
+      sizes="180x180"
+    />
+
+    <!-- Viewport -->
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
+
+    <!-- Brand / SEO -->
     <meta name="theme-color" content="#8B5CF6" />
     <meta
       name="description"
-      content="VELORA FIT — Twój rozwój zaczyna się dzisiaj."
+      content="VELORA FIT — Twój rozwój zaczyna się dzisiaj. Ćwiczenia, plany i postępy w jednej aplikacji."
     />
+    <meta name="application-name" content="VELORA FIT" />
+
+    <!-- PWA — iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="VELORA" />
+
     <title>VELORA FIT</title>
+
+    <!-- Zapobiega mignięciu złego motywu przy pierwszym renderze (FOUC) -->
     <script>
-      // Zapobiega mignięciu złego motywu przy pierwszym renderze.
       (function () {
         try {
           var t = localStorage.getItem('velora:theme') || 'dark';
