@@ -13,7 +13,7 @@
     "continue": "Kontynuuj",
     "haveAccount": "Mam już konto?",
     "signIn": "Zaloguj się",
-    "previewNote": "To jest v0.2. Kolejne moduły pojawią się wkrótce."
+    "previewNote": "To jest v0.4. Kolejne moduły pojawią się wkrótce."
   },
   "dashboard": {
     "greetingMorning": "Dzień dobry",
@@ -62,7 +62,8 @@
     "version": "Wersja",
     "account": "Konto",
     "emailVerified": "E-mail zweryfikowany",
-    "emailNotVerified": "E-mail niezweryfikowany"
+    "emailNotVerified": "E-mail niezweryfikowany",
+    "editPreferences": "Edytuj preferencje"
   },
   "auth": {
     "anonymous": "Użytkownik",
@@ -132,9 +133,112 @@
       "generic": "Coś poszło nie tak. Spróbuj ponownie."
     }
   },
-  "notFound": {
-    "title": "Nie znaleziono strony",
-    "body": "Ten adres nie istnieje w aplikacji.",
-    "back": "Wróć na start"
-  }
-}
+  "onboarding": {
+    "back": "Wstecz",
+    "next": "Dalej",
+    "save": "Zapisz",
+    "finish": "Zakończ",
+    "saving": "Zapisywanie...",
+    "basic": {
+      "title": "Podstawowe informacje",
+      "subtitle": "Wszystko opcjonalne. Możesz pominąć.",
+      "units": "Jednostki",
+      "metric": "Metryczne (cm, kg)",
+      "imperial": "Imperialne (ft, lb)",
+      "age": "Wiek",
+      "agePlaceholder": "np. 25",
+      "height": "Wzrost (cm)",
+      "weight": "Waga (kg)",
+      "imperialNote": "W trybie imperialnym wzrost i waga będą dostępne w kolejnej wersji.",
+      "privacyNote": "Te dane są opcjonalne i służą do dopasowania planu. Nie obliczamy „idealnej wagi” ani nie oceniamy sylwetki."
+    },
+    "experience": {
+      "title": "Twoje doświadczenie",
+      "subtitle": "Wybierz poziom, który najlepiej Cię opisuje.",
+      "shortLabel": "Doświadczenie",
+      "note": "To nie jest ocena — tylko punkt startowy. Zawsze możesz zmienić poziom.",
+      "level1": "Nowy",
+      "level1Desc": "Nigdy nie ćwiczyłem regularnie.",
+      "level2": "Początkujący",
+      "level2Desc": "Próbowałem kilka razy, znam podstawy.",
+      "level3": "Średniozaawansowany",
+      "level3Desc": "Ćwiczę od czasu do czasu, chcę regularności.",
+      "level4": "Zaawansowany",
+      "level4Desc": "Ćwiczę regularnie od miesięcy.",
+      "level5": "Ekspert",
+      "level5Desc": "Od lat, znam technikę i swój organizm."
+    },
+    "goals": {
+      "title": "Twój cel",
+      "subtitle": "Możesz wybrać więcej niż jeden.",
+      "shortLabel": "Cele",
+      "note": "Nie oceniamy wyglądu. Skupiamy się na tym, jak chcesz się czuć i co chcesz robić.",
+      "strength": "Budowanie siły",
+      "strengthDesc": "Rozwijanie siły stopniowo.",
+      "muscle": "Budowanie mięśni",
+      "muscleDesc": "Zdrowe budowanie masy mięśniowej.",
+      "endurance": "Kondycja",
+      "enduranceDesc": "Wytrzymałość i wydolność.",
+      "mobility": "Mobilność",
+      "mobilityDesc": "Swoboda ruchu i elastyczność.",
+      "fitness": "Ogólna sprawność",
+      "fitnessDesc": "Ruch i energia na co dzień.",
+      "wellbeing": "Lepsze samopoczucie",
+      "wellbeingDesc": "Aktywność bez presji wyników."
+    },
+    "location": {
+      "title": "Gdzie ćwiczysz?",
+      "subtitle": "Możesz wybrać więcej niż jedno miejsce.",
+      "shortLabel": "Miejsce",
+      "home": "W domu",
+      "homeDesc": "Mam swoją przestrzeń.",
+      "gym": "Na siłowni",
+      "gymDesc": "Mam dostęp do sprzętu.",
+      "outdoor": "Na zewnątrz",
+      "outdoorDesc": "Park, boisko, las.",
+      "mixed": "W różnych miejscach",
+      "mixedDesc": "Zależy od dnia."
+    },
+    "equipment": {
+      "title": "Jaki masz sprzęt?",
+      "subtitle": "Wybierz wszystko, co masz dostępne.",
+      "shortLabel": "Sprzęt",
+      "note": "Nie musisz mieć nic. Ćwiczenia z masą własnego ciała też są świetne.",
+      "none": "Bez sprzętu",
+      "dumbbells": "Hantle",
+      "bands": "Gumy oporowe",
+      "mat": "Mata",
+      "bench": "Ławka",
+      "pullUpBar": "Drążek",
+      "kettlebell": "Kettlebell",
+      "machines": "Maszyny siłowni",
+      "bike": "Rower",
+      "other": "Inny sprzęt"
+    },
+    "time": {
+      "title": "Twój czas",
+      "subtitle": "Ile masz czasu i kiedy chcesz ćwiczyć?",
+      "shortLabel": "Harmonogram",
+      "daysLabel": "Preferowane dni",
+      "daysHint": "Wybierz dni, w których najłatwiej Ci ćwiczyć.",
+      "durationLabel": "Czas jednego treningu (min)",
+      "durationHint": "Wybierz realistycznie — lepiej krócej i częściej.",
+      "timeOfDayLabel": "Pora dnia",
+      "minutesSuffix": "min",
+      "dayMon": "Pon",
+      "dayTue": "Wt",
+      "dayWed": "Śr",
+      "dayThu": "Czw",
+      "dayFri": "Pt",
+      "daySat": "Sob",
+      "daySun": "Nd",
+      "morning": "Rano",
+      "afternoon": "Po południu",
+      "evening": "Wieczorem",
+      "anytime": "Obojętnie"
+    },
+    "comfort": {
+      "title": "Komfort i bezpieczeństwo",
+      "subtitle": "Czy jest coś, co powinniśmy uwzględnić?",
+      "shortLabel": "Uwagi",
+      "label": "Ograniczenia lub prefer
