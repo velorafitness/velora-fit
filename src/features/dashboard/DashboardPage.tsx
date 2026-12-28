@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui/Card';
+import { useAuth } from '@/features/auth/AuthContext';
+import { useUserProfile } from '@/hooks/useUserProfile';
 
 function greetingKey(): string {
   const h = new Date().getHours();
@@ -10,11 +12,22 @@ function greetingKey(): string {
 
 export function DashboardPage() {
   const { t } = useTranslation();
+  const { user } = useAuth();
+  const { profile } = useUserProfile(user?.uid);
+
+  const displayName =
+    profile?.displayName ||
+    user?.displayName ||
+    user?.email?.split('@')[0] ||
+    '';
 
   return (
     <div className="space-y-6 animate-fade-up">
       <div>
-        <p className="text-sm text-muted">{t(greetingKey())} 👋</p>
+        <p className="text-sm text-muted">
+          {t(greetingKey())}
+          {displayName ? `, ${displayName}` : ''} 👋
+        </p>
         <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight mt-1">
           {t('dashboard.headline')}
         </h1>
