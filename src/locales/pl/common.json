@@ -241,4 +241,27 @@
       "title": "Komfort i bezpieczeństwo",
       "subtitle": "Czy jest coś, co powinniśmy uwzględnić?",
       "shortLabel": "Uwagi",
-      "label": "Ograniczenia lub prefer
+      "label": "Ograniczenia lub preferencje (opcjonalnie)",
+      "placeholder": "np. „Boli mnie kolano przy głębokich przysiadach” albo „wolę unikać skoków”",
+      "hint": "Możesz pominąć ten krok. Te informacje pomogą nam dobrać bezpieczniejsze warianty.",
+      "disclaimerTitle": "Ważne",
+      "disclaimerBody": "VELORA nie zastępuje lekarza ani fizjoterapeuty. Jeśli masz uraz lub chorobę, skonsultuj plan z profesjonalistą."
+    },
+    "summary": {
+      "title": "Twój plan jest gotowy",
+      "subtitle": "Sprawdź swoje wybory. Możesz edytować każdy krok.",
+      "edit": "Edytuj",
+      "ready": "Wszystko gotowe!",
+      "readyHint": "Kliknij „Zakończ”, żeby przejść do aplikacji. Możesz zmienić te ustawienia później w Profilu."
+    },
+    "errors": {
+      "permissionDenied": "Brak uprawnień do zapisu. Sprawdź reguły Firestore.",
+      "generic": "Nie udało się zapisać. Spróbuj ponownie."
+    }
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "body": "Ten adres nie istnieje w aplikacji.",
+    "back": "Wróć na start"
+  }
+}
