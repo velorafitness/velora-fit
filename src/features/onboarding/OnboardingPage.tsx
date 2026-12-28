@@ -34,7 +34,7 @@ import {
 
 function isNumericInRange(raw: string, min: number, max: number): boolean {
   const trimmed = raw.trim();
-  if (!trimmed) return true; // puste = OK (pole opcjonalne)
+  if (!trimmed) return true;
   const n = Number(trimmed.replace(',', '.'));
   if (!Number.isFinite(n)) return false;
   return n >= min && n <= max;
@@ -43,7 +43,6 @@ function isNumericInRange(raw: string, min: number, max: number): boolean {
 function validateStep(step: number, data: OnboardingData): boolean {
   switch (step) {
     case 0: {
-      // Info podstawowe — wszystko opcjonalne, ale jeśli wpisane, musi być w zakresie
       if (!isNumericInRange(data.age, AGE_MIN, AGE_MAX)) return false;
       if (!isNumericInRange(data.heightCm, HEIGHT_MIN, HEIGHT_MAX)) return false;
       if (!isNumericInRange(data.weightKg, WEIGHT_MIN, WEIGHT_MAX)) return false;
@@ -64,9 +63,9 @@ function validateStep(step: number, data: OnboardingData): boolean {
         data.preferredTime !== null
       );
     case 6:
-      return true; // komfort — opcjonalne
+      return true;
     case 7:
-      return true; // podsumowanie
+      return true;
     default:
       return true;
   }
@@ -82,10 +81,9 @@ export function OnboardingPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  // Pre-fill z profilu, jeśli istnieje i draft jest pusty (tryb edycji)
   useEffect(() => {
     if (!profile || !profile.onboardingCompleted) return;
-    if (draft.data.experienceLevel !== null) return; // draft już ma dane
+    if (draft.data.experienceLevel !== null) return;
     update({
       age: profile.age?.toString() ?? '',
       heightCm: profile.heightCm?.toString() ?? '',
@@ -103,7 +101,6 @@ export function OnboardingPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile]);
 
-  // Tryb demo — bez Firebase onboarding nie ma sensu
   if (!authEnabled) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-bg px-6 text-center">
@@ -144,7 +141,6 @@ export function OnboardingPage() {
       return;
     }
 
-    // Ostatni krok — zapisz
     setSubmitting(true);
     setSubmitError(null);
     try {
@@ -160,11 +156,32 @@ export function OnboardingPage() {
       reset();
       navigate('/dashboard', { replace: true });
     } catch (err) {
+      // eslint-disable-next-line no-console
+      console.error('[Onboarding] save failed:', err);
+
       const code = (err as { code?: string })?.code;
-      const msg =
-        code === 'permission-denied'
-          ? 'onboarding.errors.permissionDenied'
-          : 'onboarding.errors.generic';
+      const message = (err as { message?: string })?.message;
+
+      let msg: string;
+      if (code === 'permission-denied') {
+        msg = 'onboarding.errors.permissionDenied';
+      } else if (code === 'not-found' || code === 'failed-precondition') {
+        msg = 'onboarding.errors.firestoreNotReady';
+      } else if (code === 'unavailable') {
+        msg = 'onboarding.errors.networkError';
+      } else if (code === 'unauthenticated') {
+        msg = 'onboarding.errors.sessionExpired';
+      } else if (code === 'firestore-not-configured') {
+        msg = 'onboarding.errors.firestoreNotConfigured';
+      } else {
+        msg = 'onboarding.errors.generic';
+      }
+
+      if (import.meta.env.DEV && message) {
+        // eslint-disable-next-line no-console
+        console.error('[Onboarding] code:', code, 'message:', message);
+      }
+
       setSubmitError(msg);
       setSubmitting(false);
     }
@@ -229,7 +246,6 @@ export function OnboardingPage() {
         )}
       </div>
 
-      {/* Aria-live dla screen readerów */}
       <span className="sr-only" aria-live="polite">
         {stepTitles[step]}
       </span>
