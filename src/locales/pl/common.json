@@ -1,0 +1,68 @@
+{
+  "nav": {
+    "home": "Start",
+    "workouts": "Trening",
+    "discover": "Odkrywaj",
+    "progress": "Postępy",
+    "profile": "Profil"
+  },
+  "landing": {
+    "brand": "VELORA",
+    "slogan": "Twój rozwój zaczyna się dzisiaj.",
+    "start": "Rozpocznij",
+    "previewNote": "To jest v0.1. Kolejne moduły pojawią się wkrótce."
+  },
+  "dashboard": {
+    "greetingMorning": "Dzień dobry",
+    "greetingDay": "Cześć",
+    "greetingEvening": "Dobry wieczór",
+    "headline": "Czas na rozwój.",
+    "subline": "Małe kroki mają znaczenie.",
+    "placeholderTitle": "Panel główny w budowie",
+    "placeholderBody": "Tu pojawi się następny trening, seria aktywności, XP i skróty."
+  },
+  "workouts": {
+    "title": "Trening",
+    "subtitle": "Plany, zestawy i ćwiczenia.",
+    "placeholderTitle": "Sekcja treningu w budowie",
+    "placeholderBody": "Wkrótce: gotowe plany, generator i własne zestawy."
+  },
+  "discover": {
+    "title": "Odkrywaj",
+    "subtitle": "Biblioteka ćwiczeń, technika i wiedza.",
+    "placeholderTitle": "Sekcja odkrywania w budowie",
+    "placeholderBody": "Wkrótce: biblioteka ćwiczeń, artykuły i wyszukiwarka."
+  },
+  "progress": {
+    "title": "Postępy",
+    "subtitle": "Regularność, historia i osiągnięcia.",
+    "placeholderTitle": "Sekcja postępów w budowie",
+    "placeholderBody": "Wkrótce: wykresy, kalendarz, historia i osiągnięcia."
+  },
+  "profile": {
+    "title": "Profil",
+    "subtitle": "Ustawienia wyglądu i języka.",
+    "appearance": "Wygląd",
+    "theme": "Motyw",
+    "themeDark": "Ciemny",
+    "themeLight": "Jasny",
+    "themeSystem": "Systemowy",
+    "language": "Język",
+    "languagePl": "Polski",
+    "languageEn": "English",
+    "motion": "Ruch i animacje",
+    "reduceMotion": "Ogranicz animacje",
+    "reduceMotionHint": "Wyłącza animacje i przejścia.",
+    "reduceMotionFollowSystem": "Zgodnie z systemem",
+    "reduceMotionOn": "Zawsze ograniczaj",
+    "reduceMotionOff": "Nigdy nie ograniczaj",
+    "version": "Wersja",
+    "account": "Konto",
+    "accountHint": "Logowanie pojawi się w kolejnym etapie."
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "body": "Ten adres nie istnieje w aplikacji.",
+    "back": "Wróć na start"
+  }
+}
