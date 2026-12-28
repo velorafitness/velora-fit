@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VELORA — Generator ikon PWA</title>
+    <style>
+      :root {
+        --bg: #111019;
+        --surface: #1c1927;
+        --border: #302c3e;
+        --primary: #8b5cf6;
+        --accent: #c4b5fd;
+        --text: #f8f7fc;
+        --muted: #9498aa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 32px 20px 80px;
+        max-width: 900px;
+        margin-inline: auto;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 28px;
+        font-weight: 800;
+        margin: 0 0 6px;
+      }
+      p {
+        color: var(--muted);
+        margin: 0 0 16px;
+      }
+      code {
+        background: var(--surface);
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-size: 0.9em;
+        color: var(--accent);
+      }
+      .banner {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+      .banner h2 {
+        margin: 0 0 8px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .banner ol {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .banner li {
+        margin-bottom: 4px;
+      }
+      .primary {
+        display: inline-block;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 28px;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: filter 0.15s;
+      }
+      .primary:hover {
+        filter: brightness(1.1);
+      }
+      .primary:active {
+        transform: scale(0.98);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-top: 32px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        text-align: center;
+      }
+      .card img {
+        display: block;
+        margin: 0 auto 12px;
+        border-radius: 12px;
+        background: #000;
+        width: 140px;
+        height: 140px;
+        object-fit: contain;
+      }
+      .card .name {
+        font-weight: 700;
+        font-size: 14px;
+        margin-bottom: 2px;
+      }
+      .card .path {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 12px;
+        font-family: ui-monospace, monospace;
+      }
+      .card button {
+        background: transparent;
+        color: var(--accent);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .card button:hover {
+        background: var(--surface);
+      }
+      .note {
+        margin-top: 24px;
+        padding: 14px 18px;
+        background: rgba(139, 92, 246, 0.08);
+        border-left: 3px solid var(--primary);
+        border-radius: 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>VELORA — Generator ikon PWA</h1>
+    <p>
+      Wygeneruj 4 pliki PNG w odpowiednich rozmiarach. Następnie wgraj je do
+      repozytorium w podane miejsca.
+    </p>
+
+    <div class="banner">
+      <h2>Instrukcja</h2>
+      <ol>
+        <li>Kliknij <strong>„Pobierz wszystkie”</strong> poniżej.</li>
+        <li>
+          Przeglądarka pobierze 4 pliki: <code>icon-192.png</code>,
+          <code>icon-512.png</code>, <code>icon-maskable-512.png</code>,
+          <code>apple-touch-icon.png</code>.
+        </li>
+        <li>
+          Wgraj 3 pierwsze do folderu <code>public/icons/</code>, a
+          <code>apple-touch-icon.png</code> do <code>public/</code>.
+        </li>
+        <li>Commit i push — Actions zrobi resztę.</li>
+      </ol>
+    </div>
+
+    <button class="primary" onclick="downloadAll()">
+      ⬇️ Pobierz wszystkie (4 pliki)
+    </button>
+
+    <p style="margin-top: 12px; font-size: 13px">
+      Jeśli przeglądarka zablokuje pobieranie wielu plików — użyj przycisków pod
+      każdym podglądem.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <img id="preview-192" alt="icon-192 preview" />
+        <div class="name">icon-192.png</div>
+        <div class="path">public/icons/</div>
+        <button onclick="dl(192, 'standard', 'icon-192.png')">
+          Pobierz
+        </button>
+      </div>
+
+      <div class="card">
+        <img id="preview-512" alt="icon-512 preview" />
+        <div class="name">icon-512.png</div>
+        <div class="path">public/icons/</div>
+        <button onclick="dl(512, 'standard', 'icon-512.png')">
+          Pobierz
+        </button>
+      </div>
+
+      <div class="card">
+        <img id="preview-maskable" alt="maskable preview" />
+        <div class="name">icon-maskable-512.png</div>
+        <div class="path">public/icons/</div>
+        <button onclick="dl(512, 'maskable', 'icon-maskable-512.png')">
+          Pobierz
+        </button>
+      </div>
+
+      <div class="card">
+        <img id="preview-apple" alt="apple touch preview" />
+        <div class="name">apple-touch-icon.png</div>
+        <div class="path">public/</div>
+        <button onclick="dl(180, 'apple', 'apple-touch-icon.png')">
+          Pobierz
+        </button>
+      </div>
+    </div>
+
+    <div class="note">
+      Ikony są generowane lokalnie w Twojej przeglądarce jako SVG → PNG. Nic nie
+      jest wysyłane na serwer. Działa offline — możesz zapisać tę stronę i
+      otworzyć później.
+    </div>
+
+    <script>
+      // Konfiguracja wariantów ikon
+      const VARIANTS = {
+        standard: { vHeight: 0.5, strokeWidth: 0.09, radius: 0.22 },
+        apple: { vHeight: 0.5, strokeWidth: 0.09, radius: 0 },
+        maskable: { vHeight: 0.3, strokeWidth: 0.06, radius: 0 }
+      };
+
+      /**
+       * Generuje SVG string dla podanej konfiguracji.
+       * size - bok kwadratu w pikselach
+       * variant - 'standard' | 'apple' | 'maskable'
+       */
+      function svgString(size, variant) {
+        const cfg = VARIANTS[variant] || VARIANTS.standard;
+        const bg = '#111019';
+        const radius = size * cfg.radius;
+
+        const vHeight = size * cfg.vHeight;
+        const vWidth = vHeight * 0.65;
+        const sw = size * cfg.strokeWidth;
+
+        const vX = (size - vWidth) / 2;
+        const vY = (size - vHeight) / 2;
+        const vBottom = vY + vHeight;
+        const vMidX = size / 2;
+
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="1" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="${size}" height="${size}" rx="${radius}" fill="${bg}"/>
+  <path d="M${vX} ${vY} L${vMidX} ${vBottom} L${vX + vWidth} ${vY}"
+        fill="none" stroke="url(#g)" stroke-width="${sw}"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+      }
+
+      function loadImage(url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = url;
+        });
+      }
+
+      async function renderCanvas(size, variant) {
+        const svg = svgString(size, variant);
+        const blob = new Blob([svg], { type: 'image/svg+xml' });
+        const url = URL.createObjectURL(blob);
+        try {
+          const img = await loadImage(url);
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          return canvas;
+        } finally {
+          URL.revokeObjectURL(url);
+        }
+      }
+
+      async function canvasToBlob(canvas) {
+        return new Promise((res) => canvas.toBlob(res, 'image/png'));
+      }
+
+      async function downloadOne(size, variant, filename) {
+        const canvas = await renderCanvas(size, variant);
+        const blob = await canvasToBlob(canvas);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      // Publiczne funkcje dla onclick
+      async function dl(size, variant, filename) {
+        try {
+          await downloadOne(size, variant, filename);
+        } catch (e) {
+          alert('Błąd generowania: ' + e);
+        }
+      }
+
+      async function downloadAll() {
+        const files = [
+          { size: 192, variant: 'standard', filename: 'icon-192.png' },
+          { size: 512, variant: 'standard', filename: 'icon-512.png' },
+          {
+            size: 512,
+            variant: 'maskable',
+            filename: 'icon-maskable-512.png'
+          },
+          { size: 180, variant: 'apple', filename: 'apple-touch-icon.png' }
+        ];
+        for (const f of files) {
+          try {
+            await downloadOne(f.size, f.variant, f.filename);
+          } catch (e) {
+            console.error('Failed:', f.filename, e);
+          }
+          // Odstęp między pobraniami — niektóre przeglądarki blokują zbyt szybkie serie
+          await new Promise((r) => setTimeout(r, 350));
+        }
+      }
+
+      // Renderuj podglądy przy starcie
+      (async function initPreviews() {
+        const previews = [
+          ['preview-192', 192, 'standard'],
+          ['preview-512', 512, 'standard'],
+          ['preview-maskable', 512, 'maskable'],
+          ['preview-apple', 180, 'apple']
+        ];
+        for (const [id, size, variant] of previews) {
+          try {
+            const canvas = await renderCanvas(size, variant);
+            const img = document.getElementById(id);
+            img.src = canvas.toDataURL('image/png');
+          } catch (e) {
+            console.error('Preview failed', id, e);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
