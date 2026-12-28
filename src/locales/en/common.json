@@ -13,7 +13,7 @@
     "continue": "Continue",
     "haveAccount": "Already have an account?",
     "signIn": "Sign in",
-    "previewNote": "This is v0.2. More modules coming soon."
+    "previewNote": "This is v0.4. More modules coming soon."
   },
   "dashboard": {
     "greetingMorning": "Good morning",
@@ -62,7 +62,8 @@
     "version": "Version",
     "account": "Account",
     "emailVerified": "Email verified",
-    "emailNotVerified": "Email not verified"
+    "emailNotVerified": "Email not verified",
+    "editPreferences": "Edit preferences"
   },
   "auth": {
     "anonymous": "User",
@@ -130,6 +131,132 @@
       "unauthorizedDomain": "This domain is not authorized in Firebase.",
       "termsRequired": "You must accept the terms.",
       "generic": "Something went wrong. Try again."
+    }
+  },
+  "onboarding": {
+    "back": "Back",
+    "next": "Next",
+    "save": "Save",
+    "finish": "Finish",
+    "saving": "Saving...",
+    "basic": {
+      "title": "Basic information",
+      "subtitle": "Everything is optional. You can skip.",
+      "units": "Units",
+      "metric": "Metric (cm, kg)",
+      "imperial": "Imperial (ft, lb)",
+      "age": "Age",
+      "agePlaceholder": "e.g. 25",
+      "height": "Height (cm)",
+      "weight": "Weight (kg)",
+      "imperialNote": "Imperial height and weight will be available in the next version.",
+      "privacyNote": "These fields are optional and used to tune your plan. We do not compute an \"ideal body\" or judge your shape."
+    },
+    "experience": {
+      "title": "Your experience",
+      "subtitle": "Choose the level that best describes you.",
+      "shortLabel": "Experience",
+      "note": "This is not a judgment — just a starting point. You can always change it.",
+      "level1": "New",
+      "level1Desc": "I've never trained regularly.",
+      "level2": "Beginner",
+      "level2Desc": "Tried a few times, know the basics.",
+      "level3": "Intermediate",
+      "level3Desc": "Train occasionally, want consistency.",
+      "level4": "Advanced",
+      "level4Desc": "Train regularly for months.",
+      "level5": "Expert",
+      "level5Desc": "Years of practice, know technique and my body."
+    },
+    "goals": {
+      "title": "Your goal",
+      "subtitle": "You can pick more than one.",
+      "shortLabel": "Goals",
+      "note": "We do not judge appearance. We focus on how you want to feel and what you want to do.",
+      "strength": "Building strength",
+      "strengthDesc": "Gradual strength development.",
+      "muscle": "Building muscle",
+      "muscleDesc": "Healthy muscle gain.",
+      "endurance": "Endurance",
+      "enduranceDesc": "Stamina and conditioning.",
+      "mobility": "Mobility",
+      "mobilityDesc": "Range of motion and flexibility.",
+      "fitness": "General fitness",
+      "fitnessDesc": "Movement and everyday energy.",
+      "wellbeing": "Better wellbeing",
+      "wellbeingDesc": "Activity without performance pressure."
+    },
+    "location": {
+      "title": "Where do you train?",
+      "subtitle": "You can pick more than one place.",
+      "shortLabel": "Location",
+      "home": "At home",
+      "homeDesc": "I have my own space.",
+      "gym": "At the gym",
+      "gymDesc": "I have access to equipment.",
+      "outdoor": "Outdoors",
+      "outdoorDesc": "Park, field, forest.",
+      "mixed": "In different places",
+      "mixedDesc": "Depends on the day."
+    },
+    "equipment": {
+      "title": "What equipment do you have?",
+      "subtitle": "Pick everything you have access to.",
+      "shortLabel": "Equipment",
+      "note": "You don't need any. Bodyweight exercises are great too.",
+      "none": "No equipment",
+      "dumbbells": "Dumbbells",
+      "bands": "Resistance bands",
+      "mat": "Mat",
+      "bench": "Bench",
+      "pullUpBar": "Pull-up bar",
+      "kettlebell": "Kettlebell",
+      "machines": "Gym machines",
+      "bike": "Bike",
+      "other": "Other equipment"
+    },
+    "time": {
+      "title": "Your time",
+      "subtitle": "How much time and when do you want to train?",
+      "shortLabel": "Schedule",
+      "daysLabel": "Preferred days",
+      "daysHint": "Pick days when training is easiest for you.",
+      "durationLabel": "Duration of one workout (min)",
+      "durationHint": "Be realistic — shorter and more often is better.",
+      "timeOfDayLabel": "Time of day",
+      "minutesSuffix": "min",
+      "dayMon": "Mon",
+      "dayTue": "Tue",
+      "dayWed": "Wed",
+      "dayThu": "Thu",
+      "dayFri": "Fri",
+      "daySat": "Sat",
+      "daySun": "Sun",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "anytime": "Anytime"
+    },
+    "comfort": {
+      "title": "Comfort and safety",
+      "subtitle": "Is there anything we should account for?",
+      "shortLabel": "Notes",
+      "label": "Limitations or preferences (optional)",
+      "placeholder": "e.g. \"My knee hurts during deep squats\" or \"I prefer to avoid jumps\"",
+      "hint": "You can skip this step. This info helps us pick safer variations.",
+      "disclaimerTitle": "Important",
+      "disclaimerBody": "VELORA does not replace a doctor or physiotherapist. If you have an injury or condition, consult your plan with a professional."
+    },
+    "summary": {
+      "title": "Your plan is ready",
+      "subtitle": "Review your choices. You can edit any step.",
+      "edit": "Edit",
+      "ready": "All set!",
+      "readyHint": "Click \"Finish\" to enter the app. You can change these settings later in Profile."
+    },
+    "errors": {
+      "permissionDenied": "No write permission. Check Firestore rules.",
+      "generic": "Could not save. Try again."
     }
   },
   "notFound": {
