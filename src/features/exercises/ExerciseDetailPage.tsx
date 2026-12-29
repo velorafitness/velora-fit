@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Play, Dumbbell, Clock } from 'lucide-react';
+import { ArrowLeft, Play, Dumbbell } from 'lucide-react';
 import { ExerciseMedia } from './components/ExerciseMedia';
 import { CATALOG_50 } from './data/catalog50';
 import { Button } from '@/components/ui/Button';
