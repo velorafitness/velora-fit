@@ -44,7 +44,7 @@ export const wallPushup: Exercise = {
       'Odepchnij się od ściany, wracając do pozycji wyjściowej.'
     ],
     en: [
-      'Stand an arm\u2019s length from the wall. Hands on the wall at shoulder height, slightly wider than shoulders.',
+      "Stand an arm's length from the wall. Hands on the wall at shoulder height, slightly wider than shoulders.",
       'Keep your body in a straight line from head to feet.',
       'Bend your elbows, bringing your chest toward the wall.',
       'Push back from the wall to the starting position.'
@@ -90,7 +90,12 @@ export const wallPushup: Exercise = {
   alternativeIds: [],
 
   media: {
-    mediaStatus: 'missing'
+    thumbnailUrl:
+      'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Push-Up_Wide/0.jpg',
+    mediaStatus: 'draft',
+    source: 'free-exercise-db',
+    license: 'public-domain',
+    note: 'Pompka standardowa – wersja przy ścianie to łatwiejszy wariant.'
   },
 
   tags: [
