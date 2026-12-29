@@ -2,8 +2,11 @@ import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Play, Dumbbell } from 'lucide-react';
 import { ExerciseMedia } from './components/ExerciseMedia';
+import { FavoriteButton } from './components/FavoriteButton';
 import { CATALOG_50 } from './data/catalog50';
 import { Button } from '@/components/ui/Button';
+import { useAuth } from '@/features/auth/AuthContext';
+import { useFavorites } from '@/features/favorites/hooks/useFavorites';
 
 const DIFFICULTY_LABELS: Record<number, string> = {
   1: 'Wprowadzenie',
@@ -16,6 +19,8 @@ const DIFFICULTY_LABELS: Record<number, string> = {
 export function ExerciseDetailPage() {
   const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
+  const { user } = useAuth();
+  const { favoriteIds, toggle: toggleFavorite } = useFavorites(user?.uid);
   const exercise = CATALOG_50.find((e) => e.id === id);
 
   if (!exercise) {
@@ -39,6 +44,8 @@ export function ExerciseDetailPage() {
     );
   }
 
+  const isFav = favoriteIds.has(exercise.id);
+
   return (
     <div className="space-y-6 animate-fade-up">
       <Link to="/discover">
@@ -61,10 +68,19 @@ export function ExerciseDetailPage() {
         </div>
 
         <div className="flex-1 min-w-0">
-          <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight">
-            {exercise.namePl}
-          </h1>
-          <p className="text-sm text-muted mt-1">{exercise.nameEn}</p>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight">
+                {exercise.namePl}
+              </h1>
+              <p className="text-sm text-muted mt-1">{exercise.nameEn}</p>
+            </div>
+            <FavoriteButton
+              isFavorite={isFav}
+              onToggle={() => toggleFavorite(exercise.id)}
+              variant="icon"
+            />
+          </div>
 
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
             <span className="rounded-lg bg-surface-2 px-2.5 py-1 text-muted">
@@ -78,13 +94,18 @@ export function ExerciseDetailPage() {
             )}
           </div>
 
-          <div className="mt-5">
-            <Link to={`/workouts/session/${exercise.id}`}>
-              <Button size="lg" className="w-full sm:w-auto">
+          <div className="mt-5 flex flex-col sm:flex-row gap-2">
+            <Link to={`/workouts/session/${exercise.id}`} className="flex-1">
+              <Button size="lg" className="w-full">
                 <Play size={18} />
                 {t('exercises.detail.tryExercise')}
               </Button>
             </Link>
+            <FavoriteButton
+              isFavorite={isFav}
+              onToggle={() => toggleFavorite(exercise.id)}
+              variant="button"
+            />
           </div>
         </div>
       </div>
