@@ -437,6 +437,49 @@
       "generic": "Nie udało się zapisać sesji. Spróbuj ponownie."
     }
   },
+    "footer": {
+    "navLabel": "Linki prawne",
+    "about": "O nas",
+    "terms": "Regulamin",
+    "privacy": "Polityka prywatności",
+    "disclaimer": "Disclaimer"
+  },
+  "static": {
+    "back": "Wróć",
+    "about": {
+      "title": "O VELORA",
+      "p1": "VELORA FIT to aplikacja fitness, która pomaga budować regularność, sprawność i pozytywną relację z aktywnością fizyczną.",
+      "p2": "Nie oceniamy wyglądu, nie narzucamy celów wagowych i nie porównujemy użytkowników. Skupiamy się na tym, jak chcesz się czuć i co chcesz robić.",
+      "p3": "Aplikacja nie zastępuje trenera, lekarza ani fizjoterapeuty. Jeśli masz uraz lub chorobę, skonsultuj plan z profesjonalistą."
+    },
+    "terms": {
+      "title": "Regulamin",
+      "intro": "Korzystając z VELORA FIT, akceptujesz poniższe zasady.",
+      "s1Title": "1. Charakter usługi",
+      "s1Body": "VELORA FIT udostępnia materiały edukacyjne i narzędzia do organizacji aktywności fizycznej. Nie jest to usługa medyczna ani rehabilitacyjna.",
+      "s2Title": "2. Bezpieczeństwo",
+      "s2Body": "Użytkownik podejmuje aktywność na własną odpowiedzialność. W razie bólu, zawrotów głowy lub dyskomfortu należy przerwać ćwiczenie i skonsultować się ze specjalistą.",
+      "s3Title": "3. Konto i dane",
+      "s3Body": "Dane konta są prywatne. Użytkownik może w każdej chwili zażądać usunięcia konta i danych."
+    },
+    "privacy": {
+      "title": "Polityka prywatności",
+      "intro": "Szanujemy Twoją prywatność. Zbieramy tylko dane potrzebne do działania aplikacji.",
+      "s1Title": "1. Jakie dane zbieramy",
+      "s1Body": "Adres e-mail, nazwę wyświetlaną, preferencje treningowe oraz historię sesji. Nie zbieramy danych o sylwetce ani wynikach medycznych.",
+      "s2Title": "2. Jak wykorzystujemy dane",
+      "s2Body": "Dane służą do personalizacji planu, śledzenia postępów i działania konta. Nie sprzedajemy danych osobom trzecim.",
+      "s3Title": "3. Twoje prawa",
+      "s3Body": "Masz prawo dostępu, poprawiania i usunięcia swoich danych. Kontakt: privacy@velorafit.app"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "p1": "VELORA FIT nie jest urządzeniem medycznym ani nie zastępuje porady lekarza, fizjoterapeuty lub trenera.",
+      "p2": "Informacje o ćwiczeniach mają charakter edukacyjny. Nie każdy ruch jest odpowiedni dla każdego.",
+      "p3": "Jeśli masz uraz, chorobę przewlekłą, jesteś w ciąży lub po porodzie — skonsultuj aktywność ze specjalistą przed rozpoczęciem.",
+      "p4": "W razie bólu lub nietypowego dyskomfortu przerwij ćwiczenie."
+    }
+  }, 
   "notFound": {
     "title": "Nie znaleziono strony",
     "body": "Ten adres nie istnieje w aplikacji.",
