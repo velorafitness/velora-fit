@@ -13,7 +13,7 @@
     "continue": "Continue",
     "haveAccount": "Already have an account?",
     "signIn": "Sign in",
-    "previewNote": "This is v0.5. More modules coming soon."
+    "previewNote": "This is v0.6. More modules coming soon."
   },
   "dashboard": {
     "greetingMorning": "Good morning",
@@ -24,14 +24,22 @@
     "xp": "XP",
     "level": "Level",
     "nextLevel": "Next level \"{{name}}\" in {{xp}} XP.",
+    "lastSession": {
+      "title": "Last session",
+      "justNow": "just now",
+      "minutesAgo": "{{n}} min ago",
+      "hoursAgo": "{{n}} h ago",
+      "daysAgo": "{{n}} days ago",
+      "tryAgain": "Repeat",
+      "noSessions": "You have no sessions yet. Try your first exercise from the library."
+    },
     "exploreLibrary": {
       "eyebrow": "Exercise Library",
       "title": "Explore exercises",
       "body": "Browse exercises and build your own rhythm at your pace.",
-      "cta": "Open library"
-    },
-    "placeholderTitle": "Dashboard under construction",
-    "placeholderBody": "Next workout, streak, XP and shortcuts will appear here."
+      "cta": "Open library",
+      "progressCta": "See progress"
+    }
   },
   "workouts": {
     "title": "Workouts",
@@ -45,9 +53,30 @@
   },
   "progress": {
     "title": "Progress",
-    "subtitle": "Consistency, history and achievements.",
-    "placeholderTitle": "Progress section under construction",
-    "placeholderBody": "Coming soon: charts, calendar, history and achievements."
+    "subtitle": "Your history, stats and achievements.",
+    "stats": {
+      "sessions": "Sessions",
+      "totalTime": "Total time",
+      "totalXp": "XP",
+      "hoursShort": "h",
+      "minutesShort": "min"
+    },
+    "chart": {
+      "title": "Activity (4 weeks)",
+      "thisWeek": "This week",
+      "weeksAgo": "weeks ago",
+      "totalLabel": "sessions",
+      "empty": "No activity in this period."
+    },
+    "history": {
+      "title": "Session history",
+      "empty": "You have no sessions yet.",
+      "emptyCta": "See exercise library",
+      "tryAgain": "Repeat"
+    },
+    "errors": {
+      "loadFailed": "Failed to load session history."
+    }
   },
   "profile": {
     "title": "Profile",
@@ -291,6 +320,8 @@
       "noEquipment": "No equipment",
       "homeFriendly": "At home",
       "noJump": "No jumps",
+      "favorites": "Favorites",
+      "recent": "Recently done",
       "clear": "Clear filters"
     },
     "categories": {
@@ -361,6 +392,10 @@
       "placeholder": "Illustration coming soon",
       "attribution": "Graphics: {{source}} ({{license}})"
     }
+  },
+  "favorites": {
+    "add": "Add to favorites",
+    "remove": "Remove from favorites"
   },
   "sessions": {
     "backToLibrary": "Back to library",
@@ -437,7 +472,7 @@
       "generic": "Could not save the session. Try again."
     }
   },
-    "footer": {
+  "footer": {
     "navLabel": "Legal links",
     "about": "About",
     "terms": "Terms",
