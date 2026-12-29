@@ -13,7 +13,7 @@
     "continue": "Continue",
     "haveAccount": "Already have an account?",
     "signIn": "Sign in",
-    "previewNote": "This is v0.6. More modules coming soon."
+    "previewNote": "This is v0.7. More modules coming soon."
   },
   "dashboard": {
     "greetingMorning": "Good morning",
@@ -34,18 +34,30 @@
       "noSessions": "You have no sessions yet. Try your first exercise from the library."
     },
     "exploreLibrary": {
-      "eyebrow": "Exercise Library",
+      "eyebrow": "Start training",
       "title": "Explore exercises",
-      "body": "Browse exercises and build your own rhythm at your pace.",
-      "cta": "Open library",
-      "progressCta": "See progress"
+      "body": "Browse plans and exercises. Build your own rhythm at your pace.",
+      "cta": "See plans",
+      "libraryCta": "Open library"
     }
   },
   "workouts": {
     "title": "Workouts",
     "subtitle": "Plans, routines and exercises.",
-    "placeholderTitle": "Workouts section under construction",
-    "placeholderBody": "Coming soon: ready plans, generator and custom routines."
+    "sections": {
+      "readyPlans": "Ready plans",
+      "readyPlansSub": "Start with a proven plan.",
+      "quickExercise": "Quick workout",
+      "quickExerciseBody": "Try a single exercise from the library — no commitment.",
+      "openLibrary": "Open library"
+    }
+  },
+  "plans": {
+    "card": {
+      "exercisesCount": "{{count}} exercises",
+      "minutesShort": "min",
+      "start": "Start"
+    }
   },
   "discover": {
     "title": "Discover",
@@ -71,8 +83,10 @@
     "history": {
       "title": "Session history",
       "empty": "You have no sessions yet.",
-      "emptyCta": "See exercise library",
-      "tryAgain": "Repeat"
+      "emptyCta": "See plans",
+      "tryAgain": "Repeat",
+      "repeatPlan": "Repeat plan",
+      "multiExercise": "{{count}} exercises"
     },
     "errors": {
       "loadFailed": "Failed to load session history."
@@ -399,9 +413,14 @@
   },
   "sessions": {
     "backToLibrary": "Back to library",
+    "backToWorkouts": "Back to workouts",
     "notFound": {
       "title": "Exercise not found",
       "body": "Cannot start a session — exercise does not exist."
+    },
+    "planNotFound": {
+      "title": "Plan not found",
+      "body": "This plan does not exist in the app."
     },
     "setup": {
       "header": "Session",
@@ -464,12 +483,41 @@
       "totalXp": "Total XP",
       "nextLevelAt": "Next level \"{{name}}\" at {{xp}} XP",
       "goDashboard": "Dashboard",
-      "goLibrary": "Exercise library"
+      "goLibrary": "Exercise library",
+      "goWorkouts": "Workouts"
     },
     "errors": {
       "firestoreNotConfigured": "Database is not configured. Check Firebase settings.",
       "permissionDenied": "No write permission. Check Firestore rules.",
       "generic": "Could not save the session. Try again."
+    },
+    "multi": {
+      "setup": {
+        "header": "Plan",
+        "eyebrow": "Workout plan",
+        "planTitle": "What you'll do",
+        "hint": "You can stop at any time. You can always skip an exercise.",
+        "start": "Start plan"
+      },
+      "player": {
+        "exerciseOf": "Exercise {{current}} of {{total}}",
+        "skipExercise": "Skip exercise"
+      },
+      "transition": {
+        "header": "Transition",
+        "title": "Next exercise",
+        "label": "Starting in",
+        "rest": "rest",
+        "exerciseCount": "Exercise {{current}} of {{total}}",
+        "skip": "Skip"
+      },
+      "summary": {
+        "title": "Great job!",
+        "exercises": "Exercises",
+        "exercisesTitle": "Completed exercises",
+        "setsDone": "sets",
+        "setsSkipped": "skipped"
+      }
     }
   },
   "footer": {
