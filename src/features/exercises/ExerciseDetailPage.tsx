@@ -8,7 +8,8 @@ import {
   ShieldAlert,
   Info,
   AlertTriangle,
-  Dumbbell
+  Dumbbell,
+  Play
 } from 'lucide-react';
 import { ExerciseMedia } from './components/ExerciseMedia';
 import { getExerciseById } from './data';
@@ -61,10 +62,7 @@ export function ExerciseDetailPage() {
       {/* Header + media */}
       <div className="flex flex-col md:flex-row gap-6 items-start">
         <div className="w-full md:w-80 shrink-0">
-          <ExerciseMedia
-            media={exercise.media}
-            alt={exercise.name.pl}
-          />
+          <ExerciseMedia media={exercise.media} alt={exercise.name.pl} />
         </div>
 
         <div className="flex-1 min-w-0">
@@ -108,6 +106,16 @@ export function ExerciseDetailPage() {
                 {t('exercises.badges.noEquipment')}
               </span>
             )}
+          </div>
+
+          {/* Try button */}
+          <div className="mt-5">
+            <Link to={`/workouts/session/${exercise.id}`}>
+              <Button size="lg" className="w-full sm:w-auto">
+                <Play size={18} />
+                {t('exercises.detail.tryExercise')}
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
@@ -198,7 +206,7 @@ export function ExerciseDetailPage() {
         </div>
       </section>
 
-      {/* Media attribution */}
+      {/* Attribution */}
       {exercise.media.source && (
         <p className="text-[10px] text-muted/60 text-center pt-2">
           {t('exercises.media.attribution', {
