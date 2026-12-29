@@ -12,6 +12,7 @@ import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { WorkoutsPage } from '@/features/workouts/WorkoutsPage';
 import { DiscoverPage } from '@/features/discover/DiscoverPage';
 import { ExerciseDetailPage } from '@/features/exercises/ExerciseDetailPage';
+import { SessionFlowPage } from '@/features/sessions/SessionFlowPage';
 import { ProgressPage } from '@/features/progress/ProgressPage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 import { NotFoundPage } from '@/features/not-found/NotFoundPage';
@@ -48,7 +49,7 @@ export function AppRouter() {
           }
         />
 
-        {/* Onboarding — wymaga auth, ale nie jest gated */}
+        {/* Onboarding — wymaga auth, bez AppLayout */}
         <Route
           path="/onboarding"
           element={
@@ -58,7 +59,19 @@ export function AppRouter() {
           }
         />
 
-        {/* Chronione + wymaga ukończonego onboardingu */}
+        {/* Session — pełnoekranowy tryb, bez AppLayout */}
+        <Route
+          path="/workouts/session/:exerciseId"
+          element={
+            <ProtectedRoute>
+              <OnboardingGate>
+                <SessionFlowPage />
+              </OnboardingGate>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Chronione + onboarding gate + AppLayout */}
         <Route
           element={
             <ProtectedRoute>
