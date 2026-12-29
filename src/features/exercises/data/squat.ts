@@ -90,7 +90,11 @@ export const squatBodyweight: Exercise = {
   alternativeIds: [],
 
   media: {
-    mediaStatus: 'missing'
+    thumbnailUrl:
+      'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Bodyweight_Squat/0.jpg',
+    mediaStatus: 'draft',
+    source: 'free-exercise-db',
+    license: 'public-domain'
   },
 
   tags: [
