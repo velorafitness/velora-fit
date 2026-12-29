@@ -13,7 +13,7 @@
     "continue": "Kontynuuj",
     "haveAccount": "Mam już konto?",
     "signIn": "Zaloguj się",
-    "previewNote": "To jest v0.5. Kolejne moduły pojawią się wkrótce."
+    "previewNote": "To jest v0.6. Kolejne moduły pojawią się wkrótce."
   },
   "dashboard": {
     "greetingMorning": "Dzień dobry",
@@ -24,14 +24,22 @@
     "xp": "XP",
     "level": "Poziom",
     "nextLevel": "Do poziomu „{{name}}”: jeszcze {{xp}} XP.",
+    "lastSession": {
+      "title": "Ostatnia sesja",
+      "justNow": "przed chwilą",
+      "minutesAgo": "{{n}} min temu",
+      "hoursAgo": "{{n}} godz. temu",
+      "daysAgo": "{{n}} dni temu",
+      "tryAgain": "Powtórz",
+      "noSessions": "Nie masz jeszcze żadnej sesji. Wypróbuj pierwsze ćwiczenie z biblioteki."
+    },
     "exploreLibrary": {
       "eyebrow": "Biblioteka ćwiczeń",
       "title": "Odkrywaj ćwiczenia",
       "body": "Przeglądaj ćwiczenia i buduj swój rytm we własnym tempie.",
-      "cta": "Otwórz bibliotekę"
-    },
-    "placeholderTitle": "Panel główny w budowie",
-    "placeholderBody": "Tu pojawi się następny trening, seria aktywności, XP i skróty."
+      "cta": "Otwórz bibliotekę",
+      "progressCta": "Zobacz postępy"
+    }
   },
   "workouts": {
     "title": "Trening",
@@ -45,9 +53,30 @@
   },
   "progress": {
     "title": "Postępy",
-    "subtitle": "Regularność, historia i osiągnięcia.",
-    "placeholderTitle": "Sekcja postępów w budowie",
-    "placeholderBody": "Wkrótce: wykresy, kalendarz, historia i osiągnięcia."
+    "subtitle": "Twoja historia, statystyki i osiągnięcia.",
+    "stats": {
+      "sessions": "Sesje",
+      "totalTime": "Łączny czas",
+      "totalXp": "XP",
+      "hoursShort": "godz.",
+      "minutesShort": "min"
+    },
+    "chart": {
+      "title": "Aktywność (4 tygodnie)",
+      "thisWeek": "Ten tydzień",
+      "weeksAgo": "tyg. temu",
+      "totalLabel": "sesji",
+      "empty": "Brak aktywności w tym okresie."
+    },
+    "history": {
+      "title": "Historia sesji",
+      "empty": "Nie masz jeszcze żadnej sesji.",
+      "emptyCta": "Zobacz bibliotekę ćwiczeń",
+      "tryAgain": "Powtórz"
+    },
+    "errors": {
+      "loadFailed": "Nie udało się załadować historii sesji."
+    }
   },
   "profile": {
     "title": "Profil",
@@ -291,6 +320,8 @@
       "noEquipment": "Bez sprzętu",
       "homeFriendly": "W domu",
       "noJump": "Bez podskoków",
+      "favorites": "Ulubione",
+      "recent": "Ostatnio wykonywane",
       "clear": "Wyczyść filtry"
     },
     "categories": {
@@ -361,6 +392,10 @@
       "placeholder": "Ilustracja w przygotowaniu",
       "attribution": "Grafika: {{source}} ({{license}})"
     }
+  },
+  "favorites": {
+    "add": "Dodaj do ulubionych",
+    "remove": "Usuń z ulubionych"
   },
   "sessions": {
     "backToLibrary": "Wróć do biblioteki",
@@ -437,7 +472,7 @@
       "generic": "Nie udało się zapisać sesji. Spróbuj ponownie."
     }
   },
-    "footer": {
+  "footer": {
     "navLabel": "Linki prawne",
     "about": "O nas",
     "terms": "Regulamin",
@@ -479,7 +514,7 @@
       "p3": "Jeśli masz uraz, chorobę przewlekłą, jesteś w ciąży lub po porodzie — skonsultuj aktywność ze specjalistą przed rozpoczęciem.",
       "p4": "W razie bólu lub nietypowego dyskomfortu przerwij ćwiczenie."
     }
-  }, 
+  },
   "notFound": {
     "title": "Nie znaleziono strony",
     "body": "Ten adres nie istnieje w aplikacji.",
