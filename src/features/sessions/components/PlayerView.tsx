@@ -48,7 +48,6 @@ export function PlayerView({
   const isResting = phase === 'resting';
   const isPaused = phase === 'paused';
   const pausedFromWorking = isPaused && pausedFromPhase === 'working';
-  const pausedFromResting = isPaused && pausedFromPhase === 'resting';
 
   const timerColor = isResting
     ? 'stroke-success'
