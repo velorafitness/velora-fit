@@ -4,11 +4,12 @@ import { RefreshCw, Clock, Sparkles } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { CATALOG_50 } from '@/features/exercises/data/catalog50';
-import type { SessionDoc } from '../hooks/useSessions';
+import { getPlanById } from '@/features/plans/data';
+import type { NormalizedSession } from '../hooks/useSessions';
 import type { SessionFeeling } from '@/features/sessions/types';
 
 interface SessionHistoryListProps {
-  sessions: SessionDoc[];
+  sessions: NormalizedSession[];
 }
 
 const EXERCISE_MAP = new Map(CATALOG_50.map((e) => [e.id, e]));
@@ -44,10 +45,8 @@ export function SessionHistoryList({ sessions }: SessionHistoryListProps) {
         <p className="font-display font-bold text-lg mb-1">
           {t('progress.history.empty')}
         </p>
-        <Link to="/discover" className="inline-block mt-3">
-          <Button>
-            {t('progress.history.emptyCta')}
-          </Button>
+        <Link to="/workouts" className="inline-block mt-3">
+          <Button>{t('progress.history.emptyCta')}</Button>
         </Link>
       </Card>
     );
@@ -60,19 +59,37 @@ export function SessionHistoryList({ sessions }: SessionHistoryListProps) {
       </h2>
       <div className="space-y-2">
         {sessions.map((s) => {
-          const ex = EXERCISE_MAP.get(s.exerciseId);
-          const exName = ex?.namePl ?? s.exerciseId;
+          const plan = s.planId ? getPlanById(s.planId) : undefined;
+          const firstEx = s.exercises[0];
+          const firstExName = firstEx
+            ? EXERCISE_MAP.get(firstEx.exerciseId)?.namePl ?? firstEx.exerciseId
+            : '—';
+
+          const title = plan
+            ? plan.name.pl
+            : s.exercises.length === 1
+              ? firstExName
+              : t('progress.history.multiExercise', {
+                  count: s.exercises.length
+                });
+
           const date = s.completedAt.toDate();
           const dateLabel = formatDate(date, locale);
 
+          let repeatHref: string | null = null;
+          let repeatLabel = t('progress.history.tryAgain');
+          if (s.type === 'single-exercise' && s.exercises[0]) {
+            repeatHref = `/workouts/session/${s.exercises[0].exerciseId}`;
+          } else if (s.planId) {
+            repeatHref = `/workouts/plan-session/${s.planId}`;
+            repeatLabel = t('progress.history.repeatPlan');
+          }
+
           return (
-            <Card
-              key={s.id}
-              className="flex items-center gap-3 py-3 px-4"
-            >
+            <Card key={s.id} className="flex items-center gap-3 py-3 px-4">
               <div className="flex-1 min-w-0">
-                <p className="font-medium text-sm truncate">{exName}</p>
-                <div className="flex items-center gap-2 mt-0.5 text-xs text-muted">
+                <p className="font-medium text-sm truncate">{title}</p>
+                <div className="flex items-center flex-wrap gap-2 mt-0.5 text-xs text-muted">
                   <span>{dateLabel}</span>
                   <span>·</span>
                   <span className="inline-flex items-center gap-1">
@@ -81,8 +98,7 @@ export function SessionHistoryList({ sessions }: SessionHistoryListProps) {
                   </span>
                   <span>·</span>
                   <span className="inline-flex items-center gap-1 text-primary">
-                    <Sparkles size={11} />
-                    +{s.awardedXp} XP
+                    <Sparkles size={11} />+{s.awardedXp} XP
                   </span>
                   {s.feeling && (
                     <>
@@ -93,16 +109,14 @@ export function SessionHistoryList({ sessions }: SessionHistoryListProps) {
                 </div>
               </div>
 
-              <Link
-                to={`/workouts/session/${s.exerciseId}`}
-                aria-label={t('progress.history.tryAgain')}
-                className="shrink-0"
-              >
-                <Button variant="outline" size="sm">
-                  <RefreshCw size={14} />
-                  {t('progress.history.tryAgain')}
-                </Button>
-              </Link>
+              {repeatHref && (
+                <Link to={repeatHref} className="shrink-0">
+                  <Button variant="outline" size="sm">
+                    <RefreshCw size={14} />
+                    {repeatLabel}
+                  </Button>
+                </Link>
+              )}
             </Card>
           );
         })}
