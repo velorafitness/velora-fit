@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Sparkles } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useUserProfile } from '@/hooks/useUserProfile';
+import { getLevelName, getNextLevel } from '@/features/sessions/xp';
 
 function greetingKey(): string {
   const h = new Date().getHours();
@@ -24,6 +25,10 @@ export function DashboardPage() {
     user?.email?.split('@')[0] ||
     '';
 
+  const xp = profile?.xp ?? 0;
+  const level = profile?.level ?? 1;
+  const nextLevel = getNextLevel(xp);
+
   return (
     <div className="space-y-6 animate-fade-up">
       <div>
@@ -37,7 +42,45 @@ export function DashboardPage() {
         <p className="text-muted mt-1">{t('dashboard.subline')}</p>
       </div>
 
-      {/* Explore library CTA — per user mockup */}
+      {/* Progress card */}
+      {profile && (
+        <div className="grid grid-cols-2 gap-3">
+          <Card className="text-center">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted">
+              {t('dashboard.xp')}
+            </p>
+            <p className="font-display text-3xl font-extrabold text-primary tabular-nums mt-1">
+              {xp}
+            </p>
+          </Card>
+          <Card className="text-center">
+            <p className="text-xs font-medium uppercase tracking-wider text-muted">
+              {t('dashboard.level')}
+            </p>
+            <p className="font-display text-xl font-extrabold tabular-nums mt-1">
+              {level}
+            </p>
+            <p className="text-xs text-primary mt-0.5 font-medium">
+              {getLevelName(level)}
+            </p>
+          </Card>
+        </div>
+      )}
+
+      {/* Next level hint */}
+      {profile && nextLevel && (
+        <Card className="flex items-center gap-3">
+          <Sparkles size={18} className="text-primary shrink-0" aria-hidden />
+          <p className="text-sm text-muted">
+            {t('dashboard.nextLevel', {
+              xp: nextLevel.minXp - xp,
+              name: nextLevel.name
+            })}
+          </p>
+        </Card>
+      )}
+
+      {/* Explore library CTA */}
       <Card className="relative overflow-hidden">
         <div
           aria-hidden
@@ -56,22 +99,15 @@ export function DashboardPage() {
         <p className="relative text-sm text-muted mt-2">
           {t('dashboard.exploreLibrary.body')}
         </p>
-        <Link to="/discover" className="relative block mt-5 w-full sm:w-auto sm:inline-block">
+        <Link
+          to="/discover"
+          className="relative block mt-5 w-full sm:w-auto sm:inline-block"
+        >
           <Button className="w-full sm:w-auto">
             {t('dashboard.exploreLibrary.cta')}
             <ArrowRight size={16} />
           </Button>
         </Link>
-      </Card>
-
-      {/* Placeholder for future widgets */}
-      <Card>
-        <h2 className="font-display text-lg font-bold">
-          {t('dashboard.placeholderTitle')}
-        </h2>
-        <p className="text-sm text-muted mt-2">
-          {t('dashboard.placeholderBody')}
-        </p>
       </Card>
     </div>
   );
