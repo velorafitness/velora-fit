@@ -13,6 +13,7 @@ import { WorkoutsPage } from '@/features/workouts/WorkoutsPage';
 import { DiscoverPage } from '@/features/discover/DiscoverPage';
 import { ExerciseDetailPage } from '@/features/exercises/ExerciseDetailPage';
 import { SessionFlowPage } from '@/features/sessions/SessionFlowPage';
+import { WorkoutFlowPage } from '@/features/sessions/WorkoutFlowPage';
 import { ProgressPage } from '@/features/progress/ProgressPage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
 import { AboutPage } from '@/features/static/AboutPage';
@@ -26,13 +27,73 @@ export function AppRouter() {
     <HashRouter>
       <Routes>
         <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
-        <Route path="/register" element={<PublicOnlyRoute><RegisterPage /></PublicOnlyRoute>} />
-        <Route path="/reset" element={<PublicOnlyRoute><ResetPasswordPage /></PublicOnlyRoute>} />
-        <Route path="/onboarding" element={<ProtectedRoute><OnboardingPage /></ProtectedRoute>} />
-        <Route path="/workouts/session/:exerciseId" element={<ProtectedRoute><OnboardingGate><SessionFlowPage /></OnboardingGate></ProtectedRoute>} />
+        <Route
+          path="/login"
+          element={
+            <PublicOnlyRoute>
+              <LoginPage />
+            </PublicOnlyRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <PublicOnlyRoute>
+              <RegisterPage />
+            </PublicOnlyRoute>
+          }
+        />
+        <Route
+          path="/reset"
+          element={
+            <PublicOnlyRoute>
+              <ResetPasswordPage />
+            </PublicOnlyRoute>
+          }
+        />
 
-        <Route element={<ProtectedRoute><OnboardingGate><AppLayout /></OnboardingGate></ProtectedRoute>}>
+        <Route
+          path="/onboarding"
+          element={
+            <ProtectedRoute>
+              <OnboardingPage />
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Single-exercise session */}
+        <Route
+          path="/workouts/session/:exerciseId"
+          element={
+            <ProtectedRoute>
+              <OnboardingGate>
+                <SessionFlowPage />
+              </OnboardingGate>
+            </ProtectedRoute>
+          }
+        />
+
+        {/* Multi-exercise session (plan) */}
+        <Route
+          path="/workouts/plan-session/:planId"
+          element={
+            <ProtectedRoute>
+              <OnboardingGate>
+                <WorkoutFlowPage />
+              </OnboardingGate>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          element={
+            <ProtectedRoute>
+              <OnboardingGate>
+                <AppLayout />
+              </OnboardingGate>
+            </ProtectedRoute>
+          }
+        >
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/workouts" element={<WorkoutsPage />} />
           <Route path="/discover" element={<DiscoverPage />} />
