@@ -13,7 +13,7 @@
     "continue": "Kontynuuj",
     "haveAccount": "Mam już konto?",
     "signIn": "Zaloguj się",
-    "previewNote": "To jest v0.6. Kolejne moduły pojawią się wkrótce."
+    "previewNote": "To jest v0.7. Kolejne moduły pojawią się wkrótce."
   },
   "dashboard": {
     "greetingMorning": "Dzień dobry",
@@ -34,18 +34,30 @@
       "noSessions": "Nie masz jeszcze żadnej sesji. Wypróbuj pierwsze ćwiczenie z biblioteki."
     },
     "exploreLibrary": {
-      "eyebrow": "Biblioteka ćwiczeń",
+      "eyebrow": "Zacznij trenować",
       "title": "Odkrywaj ćwiczenia",
-      "body": "Przeglądaj ćwiczenia i buduj swój rytm we własnym tempie.",
-      "cta": "Otwórz bibliotekę",
-      "progressCta": "Zobacz postępy"
+      "body": "Przeglądaj plany i ćwiczenia. Buduj swój rytm we własnym tempie.",
+      "cta": "Zobacz plany",
+      "libraryCta": "Otwórz bibliotekę"
     }
   },
   "workouts": {
     "title": "Trening",
     "subtitle": "Plany, zestawy i ćwiczenia.",
-    "placeholderTitle": "Sekcja treningu w budowie",
-    "placeholderBody": "Wkrótce: gotowe plany, generator i własne zestawy."
+    "sections": {
+      "readyPlans": "Gotowe plany",
+      "readyPlansSub": "Zacznij od sprawdzonego planu.",
+      "quickExercise": "Szybki trening",
+      "quickExerciseBody": "Wypróbuj pojedyncze ćwiczenie z biblioteki — bez zobowiązań.",
+      "openLibrary": "Otwórz bibliotekę"
+    }
+  },
+  "plans": {
+    "card": {
+      "exercisesCount": "{{count}} ćwiczeń",
+      "minutesShort": "min",
+      "start": "Rozpocznij"
+    }
   },
   "discover": {
     "title": "Odkrywaj",
@@ -71,8 +83,10 @@
     "history": {
       "title": "Historia sesji",
       "empty": "Nie masz jeszcze żadnej sesji.",
-      "emptyCta": "Zobacz bibliotekę ćwiczeń",
-      "tryAgain": "Powtórz"
+      "emptyCta": "Zobacz plany",
+      "tryAgain": "Powtórz",
+      "repeatPlan": "Powtórz plan",
+      "multiExercise": "{{count}} ćwiczeń"
     },
     "errors": {
       "loadFailed": "Nie udało się załadować historii sesji."
@@ -399,9 +413,14 @@
   },
   "sessions": {
     "backToLibrary": "Wróć do biblioteki",
+    "backToWorkouts": "Wróć do treningów",
     "notFound": {
       "title": "Nie znaleziono ćwiczenia",
       "body": "Nie można rozpocząć sesji — ćwiczenie nie istnieje."
+    },
+    "planNotFound": {
+      "title": "Nie znaleziono planu",
+      "body": "Ten plan nie istnieje w aplikacji."
     },
     "setup": {
       "header": "Sesja",
@@ -464,12 +483,41 @@
       "totalXp": "Łącznie XP",
       "nextLevelAt": "Następny poziom „{{name}}” przy {{xp}} XP",
       "goDashboard": "Panel główny",
-      "goLibrary": "Biblioteka ćwiczeń"
+      "goLibrary": "Biblioteka ćwiczeń",
+      "goWorkouts": "Treningi"
     },
     "errors": {
       "firestoreNotConfigured": "Baza danych nie jest skonfigurowana. Sprawdź ustawienia Firebase.",
       "permissionDenied": "Brak uprawnień do zapisu. Sprawdź reguły Firestore.",
       "generic": "Nie udało się zapisać sesji. Spróbuj ponownie."
+    },
+    "multi": {
+      "setup": {
+        "header": "Plan",
+        "eyebrow": "Plan treningowy",
+        "planTitle": "Co będziesz robić",
+        "hint": "Możesz przerwać w dowolnym momencie. Zawsze możesz pominąć ćwiczenie.",
+        "start": "Rozpocznij plan"
+      },
+      "player": {
+        "exerciseOf": "Ćwiczenie {{current}} z {{total}}",
+        "skipExercise": "Pomiń ćwiczenie"
+      },
+      "transition": {
+        "header": "Przejście",
+        "title": "Następne ćwiczenie",
+        "label": "Za chwilę",
+        "rest": "przerwy",
+        "exerciseCount": "Ćwiczenie {{current}} z {{total}}",
+        "skip": "Pomiń"
+      },
+      "summary": {
+        "title": "Świetna robota!",
+        "exercises": "Ćwiczenia",
+        "exercisesTitle": "Wykonane ćwiczenia",
+        "setsDone": "serii",
+        "setsSkipped": "pominięte"
+      }
     }
   },
   "footer": {
