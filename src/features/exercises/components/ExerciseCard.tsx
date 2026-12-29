@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Clock } from 'lucide-react';
-import { ExerciseIllustration } from './ExerciseIllustration';
+import { ExerciseMedia } from './ExerciseMedia';
 import {
   DIFFICULTY_LABEL_KEYS,
   REVIEW_STATUS_LABEL_KEYS,
@@ -14,7 +14,7 @@ interface ExerciseCardProps {
 
 /**
  * Karta ćwiczenia w siatce biblioteki.
- * Pokazuje: ilustrację, nazwę, poziom trudności, czas, badges (sprzęt/status).
+ * Pokazuje: media (zdjęcie/wideo/placeholder), nazwę, poziom, czas, badges.
  */
 export function ExerciseCard({ exercise }: ExerciseCardProps) {
   const { t } = useTranslation();
@@ -27,21 +27,22 @@ export function ExerciseCard({ exercise }: ExerciseCardProps) {
       to={`/exercises/${exercise.id}`}
       className="group block rounded-2xl bg-surface border border-border overflow-hidden hover:border-primary/50 hover:bg-surface-2 transition-all"
     >
-      {/* Ilustracja / placeholder */}
+      {/* Media + badges */}
       <div className="relative">
-        <div className="aspect-video bg-gradient-to-br from-primary/15 via-surface-2 to-primary/10 flex items-center justify-center">
-          <ExerciseIllustration category={exercise.category} size="md" />
-        </div>
+        <ExerciseMedia
+          media={exercise.media}
+          alt={exercise.name.pl}
+          className="rounded-none border-0 border-b border-border"
+        />
 
-        {/* Badges w rogu */}
         <div className="absolute top-2 left-2 flex flex-wrap gap-1.5">
           {isDraft && (
-            <span className="rounded-md bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 uppercase tracking-wide">
+            <span className="rounded-md bg-amber-500/20 border border-amber-500/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300 uppercase tracking-wide backdrop-blur-sm">
               {t(REVIEW_STATUS_LABEL_KEYS.draft)}
             </span>
           )}
           {isPending && (
-            <span className="rounded-md bg-blue-500/20 border border-blue-500/40 px-1.5 py-0.5 text-[10px] font-semibold text-blue-300 uppercase tracking-wide">
+            <span className="rounded-md bg-blue-500/20 border border-blue-500/40 px-1.5 py-0.5 text-[10px] font-semibold text-blue-300 uppercase tracking-wide backdrop-blur-sm">
               {t(REVIEW_STATUS_LABEL_KEYS['pending-review'])}
             </span>
           )}
