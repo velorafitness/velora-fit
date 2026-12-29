@@ -20,8 +20,7 @@ import {
 import { Button } from '@/components/ui/Button';
 
 export function ExerciseDetailPage() {
-  const { t, i18n } = useTranslation();
-  const lang = i18n.resolvedLanguage?.startsWith('pl') ? 'pl' : 'en';
+  const { t } = useTranslation();
   const { id } = useParams<{ id: string }>();
   const exercise = id ? getExerciseById(id) : undefined;
 
@@ -59,17 +58,21 @@ export function ExerciseDetailPage() {
         </Button>
       </Link>
 
-      {/* Header + illustration */}
+      {/* Header + media */}
       <div className="flex flex-col md:flex-row gap-6 items-start">
         <div className="w-full md:w-80 shrink-0">
-          <ExerciseMedia key={exercise.id} exerciseId={exercise.id} language={lang} />
+          <ExerciseMedia
+            media={exercise.media}
+            alt={exercise.name.pl}
+          />
         </div>
 
         <div className="flex-1 min-w-0">
           {isDraft && (
             <div className="mb-3 inline-flex items-center gap-1.5 rounded-lg bg-amber-500/15 border border-amber-500/40 px-2 py-1 text-xs font-semibold text-amber-300">
               <AlertTriangle size={12} />
-              {t(REVIEW_STATUS_LABEL_KEYS.draft)} · {t('exercises.detail.draftHint')}
+              {t(REVIEW_STATUS_LABEL_KEYS.draft)} ·{' '}
+              {t('exercises.detail.draftHint')}
             </div>
           )}
           {isPending && (
@@ -80,10 +83,10 @@ export function ExerciseDetailPage() {
           )}
 
           <h1 className="font-display text-3xl md:text-4xl font-extrabold tracking-tight">
-            {exercise.name[lang]}
+            {exercise.name.pl}
           </h1>
-          <p className="text-sm text-muted mt-1">{exercise.name[lang === 'pl' ? 'en' : 'pl']}</p>
-          <p className="text-muted mt-3">{exercise.description[lang]}</p>
+          <p className="text-sm text-muted mt-1">{exercise.name.en}</p>
+          <p className="text-muted mt-3">{exercise.description.pl}</p>
 
           {/* Meta */}
           <div className="mt-4 flex flex-wrap gap-2 text-xs">
@@ -115,7 +118,7 @@ export function ExerciseDetailPage() {
           {t('exercises.detail.howTo')}
         </h2>
         <ol className="space-y-2 list-decimal list-inside">
-          {exercise.cues[lang].map((cue, i) => (
+          {exercise.cues.pl.map((cue, i) => (
             <li key={i} className="text-sm text-text leading-relaxed">
               {cue}
             </li>
@@ -124,14 +127,14 @@ export function ExerciseDetailPage() {
       </section>
 
       {/* Common mistakes */}
-      {exercise.commonMistakes[lang].length > 0 && (
+      {exercise.commonMistakes.pl.length > 0 && (
         <section className="rounded-2xl bg-surface border border-border p-5">
           <h2 className="font-display text-lg font-bold mb-3 flex items-center gap-2">
             <Zap size={18} className="text-amber-400" />
             {t('exercises.detail.commonMistakes')}
           </h2>
           <ul className="space-y-1.5 list-disc list-inside">
-            {exercise.commonMistakes[lang].map((mistake, i) => (
+            {exercise.commonMistakes.pl.map((mistake, i) => (
               <li key={i} className="text-sm text-muted leading-relaxed">
                 {mistake}
               </li>
@@ -146,19 +149,19 @@ export function ExerciseDetailPage() {
           <h2 className="font-display text-lg font-bold mb-2">
             {t('exercises.detail.breathing')}
           </h2>
-          <p className="text-sm text-text">{exercise.breathing[lang]}</p>
+          <p className="text-sm text-text">{exercise.breathing.pl}</p>
         </section>
       )}
 
       {/* Safety */}
-      {exercise.safetyNotes[lang].length > 0 && (
+      {exercise.safetyNotes.pl.length > 0 && (
         <section className="rounded-2xl bg-amber-500/5 border border-amber-500/30 p-5">
           <h2 className="font-display text-lg font-bold mb-3 flex items-center gap-2 text-amber-300">
             <ShieldAlert size={18} />
             {t('exercises.detail.safety')}
           </h2>
           <ul className="space-y-1.5 list-disc list-inside">
-            {exercise.safetyNotes[lang].map((note, i) => (
+            {exercise.safetyNotes.pl.map((note, i) => (
               <li key={i} className="text-sm text-text leading-relaxed">
                 {note}
               </li>
@@ -167,7 +170,7 @@ export function ExerciseDetailPage() {
         </section>
       )}
 
-      {/* Muscles — simple display */}
+      {/* Muscles */}
       <section className="rounded-2xl bg-surface border border-border p-5">
         <h2 className="font-display text-lg font-bold mb-3 flex items-center gap-2">
           <Target size={18} className="text-primary" />
@@ -194,6 +197,16 @@ export function ExerciseDetailPage() {
           )}
         </div>
       </section>
+
+      {/* Media attribution */}
+      {exercise.media.source && (
+        <p className="text-[10px] text-muted/60 text-center pt-2">
+          {t('exercises.media.attribution', {
+            source: exercise.media.source,
+            license: exercise.media.license ?? '—'
+          })}
+        </p>
+      )}
     </div>
   );
 }
