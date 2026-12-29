@@ -52,9 +52,11 @@ export function ExerciseLibraryPage() {
     const seen = new Set<string>();
     const result: string[] = [];
     for (const s of sessions) {
-      if (!seen.has(s.exerciseId)) {
-        seen.add(s.exerciseId);
-        result.push(s.exerciseId);
+      for (const ex of s.exercises) {
+        if (!seen.has(ex.exerciseId)) {
+          seen.add(ex.exerciseId);
+          result.push(ex.exerciseId);
+        }
       }
     }
     return result;
