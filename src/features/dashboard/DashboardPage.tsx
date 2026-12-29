@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Clock, RefreshCw } from 'lucide-react';
 import { Card } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/features/auth/AuthContext';
 import { useUserProfile } from '@/hooks/useUserProfile';
+import { useSessions } from '@/features/progress/hooks/useSessions';
 import { getLevelName, getNextLevel } from '@/features/sessions/xp';
+import { CATALOG_50 } from '@/features/exercises/data/catalog50';
+
+const EXERCISE_MAP = new Map(CATALOG_50.map((e) => [e.id, e]));
 
 function greetingKey(): string {
   const h = new Date().getHours();
@@ -14,10 +18,29 @@ function greetingKey(): string {
   return 'dashboard.greetingEvening';
 }
 
+function timeAgo(date: Date, t: (key: string, opts?: Record<string, unknown>) => string): string {
+  const diffMs = Date.now() - date.getTime();
+  const minutes = Math.floor(diffMs / 60000);
+  const hours = Math.floor(diffMs / 3600000);
+  const days = Math.floor(diffMs / 86400000);
+
+  if (minutes < 1) return t('dashboard.lastSession.justNow');
+  if (minutes < 60) return t('dashboard.lastSession.minutesAgo', { n: minutes });
+  if (hours < 24) return t('dashboard.lastSession.hoursAgo', { n: hours });
+  return t('dashboard.lastSession.daysAgo', { n: days });
+}
+
+function formatTime(seconds: number): string {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return m > 0 ? `${m}m ${s}s` : `${s}s`;
+}
+
 export function DashboardPage() {
   const { t } = useTranslation();
   const { user } = useAuth();
   const { profile } = useUserProfile(user?.uid);
+  const { sessions } = useSessions(user?.uid);
 
   const displayName =
     profile?.displayName ||
@@ -28,6 +51,11 @@ export function DashboardPage() {
   const xp = profile?.xp ?? 0;
   const level = profile?.level ?? 1;
   const nextLevel = getNextLevel(xp);
+
+  const lastSession = sessions[0];
+  const lastExercise = lastSession
+    ? EXERCISE_MAP.get(lastSession.exerciseId)
+    : undefined;
 
   return (
     <div className="space-y-6 animate-fade-up">
@@ -42,7 +70,7 @@ export function DashboardPage() {
         <p className="text-muted mt-1">{t('dashboard.subline')}</p>
       </div>
 
-      {/* Progress card */}
+      {/* Progress cards */}
       {profile && (
         <div className="grid grid-cols-2 gap-3">
           <Card className="text-center">
@@ -80,6 +108,49 @@ export function DashboardPage() {
         </Card>
       )}
 
+      {/* Last session */}
+      {lastSession && lastExercise && (
+        <Card>
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+            {t('dashboard.lastSession.title')}
+          </p>
+          <div className="flex items-start justify-between gap-3 mt-2">
+            <div className="min-w-0">
+              <h2 className="font-display text-xl font-bold truncate">
+                {lastExercise.namePl}
+              </h2>
+              <div className="flex flex-wrap items-center gap-2 mt-2 text-xs text-muted">
+                <span>{timeAgo(lastSession.completedAt.toDate(), t)}</span>
+                <span>·</span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock size={11} />
+                  {formatTime(lastSession.durationSeconds)}
+                </span>
+                <span>·</span>
+                <span className="text-primary font-medium">
+                  +{lastSession.awardedXp} XP
+                </span>
+              </div>
+            </div>
+            <Link to={`/workouts/session/${lastSession.exerciseId}`}>
+              <Button variant="outline" size="sm">
+                <RefreshCw size={14} />
+                {t('dashboard.lastSession.tryAgain')}
+              </Button>
+            </Link>
+          </div>
+        </Card>
+      )}
+
+      {/* Empty state if no sessions */}
+      {!lastSession && profile && (
+        <Card className="text-center py-6">
+          <p className="text-sm text-muted">
+            {t('dashboard.lastSession.noSessions')}
+          </p>
+        </Card>
+      )}
+
       {/* Explore library CTA */}
       <Card className="relative overflow-hidden">
         <div
@@ -99,15 +170,19 @@ export function DashboardPage() {
         <p className="relative text-sm text-muted mt-2">
           {t('dashboard.exploreLibrary.body')}
         </p>
-        <Link
-          to="/discover"
-          className="relative block mt-5 w-full sm:w-auto sm:inline-block"
-        >
-          <Button className="w-full sm:w-auto">
-            {t('dashboard.exploreLibrary.cta')}
-            <ArrowRight size={16} />
-          </Button>
-        </Link>
+        <div className="relative flex flex-wrap gap-2 mt-5">
+          <Link to="/discover">
+            <Button>
+              {t('dashboard.exploreLibrary.cta')}
+              <ArrowRight size={16} />
+            </Button>
+          </Link>
+          <Link to="/progress">
+            <Button variant="outline">
+              {t('dashboard.exploreLibrary.progressCta')}
+            </Button>
+          </Link>
+        </div>
       </Card>
     </div>
   );
