@@ -21,6 +21,9 @@
     "greetingEvening": "Good evening",
     "headline": "Time to grow.",
     "subline": "Small steps matter.",
+    "xp": "XP",
+    "level": "Level",
+    "nextLevel": "Next level \"{{name}}\" in {{xp}} XP.",
     "exploreLibrary": {
       "eyebrow": "Exercise Library",
       "title": "Explore exercises",
@@ -348,6 +351,7 @@
       "muscles": "Muscles worked",
       "primaryMuscles": "Primary",
       "secondaryMuscles": "Secondary",
+      "tryExercise": "Try this exercise",
       "notFound": {
         "title": "Exercise not found",
         "body": "This exercise does not exist in the library."
@@ -356,6 +360,81 @@
     "media": {
       "placeholder": "Illustration coming soon",
       "attribution": "Graphics: {{source}} ({{license}})"
+    }
+  },
+  "sessions": {
+    "backToLibrary": "Back to library",
+    "notFound": {
+      "title": "Exercise not found",
+      "body": "Cannot start a session — exercise does not exist."
+    },
+    "setup": {
+      "header": "Session",
+      "eyebrow": "Setup",
+      "title": "Prepare your session",
+      "sets": "Sets",
+      "duration": "Set duration",
+      "rest": "Rest between sets",
+      "estimatedTime": "Estimated time",
+      "decrease": "Decrease",
+      "increase": "Increase",
+      "start": "Start session",
+      "cancel": "Cancel"
+    },
+    "player": {
+      "set": "Set",
+      "rest": "Rest",
+      "paused": "Paused",
+      "workingSet": "Perform the set",
+      "nextSet": "Next: set {{n}} of {{total}}",
+      "setLabel": "Remaining",
+      "restLabel": "Rest",
+      "pausedLabel": "Paused",
+      "setsDone": "Sets completed: {{done}} of {{total}}",
+      "pause": "Pause",
+      "resume": "Resume",
+      "skipSet": "Skip set",
+      "skipRest": "Skip rest",
+      "end": "End session"
+    },
+    "summary": {
+      "header": "Summary",
+      "title": "Session complete",
+      "duration": "Duration",
+      "setsCompleted": "Sets completed",
+      "skipped": "Skipped: {{count}}",
+      "setsDetail": "Set details",
+      "setNumber": "Set {{n}}",
+      "skippedLabel": "skipped",
+      "feelingQuestion": "How did you feel during the activity?",
+      "noteLabel": "Note (optional)",
+      "notePlaceholder": "You can save something for yourself.",
+      "xpHint": "for completing the session",
+      "save": "Save session",
+      "saving": "Saving...",
+      "discard": "Discard session"
+    },
+    "feeling": {
+      "comfortable": "Comfortable",
+      "fine": "Fine",
+      "challenging": "Challenging",
+      "stop": "I want to stop"
+    },
+    "saved": {
+      "title": "Saved!",
+      "subtitle": "Your session has been recorded.",
+      "xpEarned": "Experience earned",
+      "levelUp": "New level",
+      "levelPrefix": "Level",
+      "totalXp": "Total XP",
+      "nextLevelAt": "Next level \"{{name}}\" at {{xp}} XP",
+      "goDashboard": "Dashboard",
+      "goLibrary": "Exercise library"
+    },
+    "errors": {
+      "firestoreNotConfigured": "Database is not configured. Check Firebase settings.",
+      "permissionDenied": "No write permission. Check Firestore rules.",
+      "generic": "Could not save the session. Try again."
     }
   },
   "notFound": {
