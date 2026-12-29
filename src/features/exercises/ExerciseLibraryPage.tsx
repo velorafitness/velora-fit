@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { SlidersHorizontal, Clock, ArrowRight } from 'lucide-react';
+import { SlidersHorizontal, ArrowRight } from 'lucide-react';
 import { SearchBar } from './components/SearchBar';
 import { FilterChips } from './components/FilterChips';
 import { CategoryTabs } from './components/CategoryTabs';
@@ -48,7 +48,6 @@ export function ExerciseLibraryPage() {
   const { favoriteIds, toggle: toggleFavorite } = useFavorites(user?.uid);
   const { sessions } = useSessions(user?.uid);
 
-  // Derive recently-done exercise IDs from session history (unique, most recent first)
   const recentExerciseIds = useMemo(() => {
     const seen = new Set<string>();
     const result: string[] = [];
