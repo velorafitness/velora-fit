@@ -12,7 +12,7 @@ import {
   type ExerciseFilterState
 } from './types';
 import { Link } from 'react-router-dom';
-import { Clock, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 function normalize(text: string): string {
   return text
