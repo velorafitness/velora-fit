@@ -1,17 +1,21 @@
 import type { Timestamp } from 'firebase/firestore';
 
 export type SessionFeeling = 1 | 2 | 3 | 4;
-// 1 = komfortowo, 2 = w porządku, 3 = wymagająco, 4 = chcę zakończyć
 
 export type SessionStatus = 'completed';
 
-export type SessionType = 'single-exercise';
+export type SessionType = 'single-exercise' | 'multi-exercise';
 
 export interface SessionSet {
   setNumber: number;
   durationSeconds: number;
   completed: boolean;
   skipped: boolean;
+}
+
+export interface SessionExercise {
+  exerciseId: string;
+  sets: SessionSet[];
 }
 
 export interface SessionSetup {
@@ -21,15 +25,38 @@ export interface SessionSetup {
   restSeconds: number;
 }
 
+export interface WorkoutExercise {
+  exerciseId: string;
+  sets: number;
+  durationSeconds: number;
+  restSeconds: number;
+}
+
+export interface WorkoutSetup {
+  planId?: string;
+  exercises: WorkoutExercise[];
+  transitionSeconds: number;
+}
+
+export interface WorkoutCompletedSet {
+  exerciseId: string;
+  setNumber: number;
+  durationSeconds: number;
+  completed: boolean;
+  skipped: boolean;
+}
+
 export interface WorkoutSession {
   id: string;
   type: SessionType;
   status: SessionStatus;
-  exerciseId: string;
+  exerciseId?: string;
+  planId?: string;
+  exercises?: SessionExercise[];
   startedAt: Timestamp;
   completedAt: Timestamp;
   durationSeconds: number;
-  sets: SessionSet[];
+  sets?: SessionSet[];
   feeling?: SessionFeeling;
   note?: string;
   awardedXp: number;
