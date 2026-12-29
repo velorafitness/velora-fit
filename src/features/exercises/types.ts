@@ -115,6 +115,12 @@ export interface ExerciseMedia {
   thumbnailUrl?: string;
   illustrationType?: string;
   mediaStatus: MediaStatus;
+  /** Źródło pliku (np. 'free-exercise-db') */
+  source?: string;
+  /** Licencja (np. 'CC0', 'public-domain') */
+  license?: string;
+  /** Dodatkowy opis widoczny w UI (np. ostrzeżenie o przybliżeniu) */
+  note?: string;
 }
 
 export interface Exercise {
@@ -170,7 +176,6 @@ export interface Exercise {
   createdAt: string;
   updatedAt: string;
 
-  // New fields from user's spec — optional for backward compat
   safetyProfile?: ExerciseSafetyProfile;
 }
 
@@ -193,9 +198,7 @@ export interface ExerciseCategoryDef {
   id: ExerciseCategory;
   labelKey: string;
   descriptionKey: string;
-  /** Lucide icon name (string) — mapped in UI component */
   icon: string;
-  /** Accent color token (CSS var reference, optional) */
   accent?: string;
 }
 
