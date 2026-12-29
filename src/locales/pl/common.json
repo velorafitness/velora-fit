@@ -21,6 +21,9 @@
     "greetingEvening": "Dobry wieczór",
     "headline": "Czas na rozwój.",
     "subline": "Małe kroki mają znaczenie.",
+    "xp": "XP",
+    "level": "Poziom",
+    "nextLevel": "Do poziomu „{{name}}”: jeszcze {{xp}} XP.",
     "exploreLibrary": {
       "eyebrow": "Biblioteka ćwiczeń",
       "title": "Odkrywaj ćwiczenia",
@@ -348,6 +351,7 @@
       "muscles": "Pracujące mięśnie",
       "primaryMuscles": "Główne",
       "secondaryMuscles": "Pomocnicze",
+      "tryExercise": "Wypróbuj ćwiczenie",
       "notFound": {
         "title": "Nie znaleziono ćwiczenia",
         "body": "To ćwiczenie nie istnieje w bibliotece."
@@ -356,6 +360,81 @@
     "media": {
       "placeholder": "Ilustracja w przygotowaniu",
       "attribution": "Grafika: {{source}} ({{license}})"
+    }
+  },
+  "sessions": {
+    "backToLibrary": "Wróć do biblioteki",
+    "notFound": {
+      "title": "Nie znaleziono ćwiczenia",
+      "body": "Nie można rozpocząć sesji — ćwiczenie nie istnieje."
+    },
+    "setup": {
+      "header": "Sesja",
+      "eyebrow": "Konfiguracja",
+      "title": "Przygotuj sesję",
+      "sets": "Serie",
+      "duration": "Czas serii",
+      "rest": "Przerwa między seriami",
+      "estimatedTime": "Szacowany czas",
+      "decrease": "Zmniejsz",
+      "increase": "Zwiększ",
+      "start": "Rozpocznij sesję",
+      "cancel": "Anuluj"
+    },
+    "player": {
+      "set": "Seria",
+      "rest": "Przerwa",
+      "paused": "Pauza",
+      "workingSet": "Wykonaj serię",
+      "nextSet": "Następna: seria {{n}} z {{total}}",
+      "setLabel": "Pozostało",
+      "restLabel": "Odpoczynek",
+      "pausedLabel": "Wstrzymane",
+      "setsDone": "Ukończone serie: {{done}} z {{total}}",
+      "pause": "Pauza",
+      "resume": "Wznów",
+      "skipSet": "Pomiń serię",
+      "skipRest": "Pomiń przerwę",
+      "end": "Zakończ sesję"
+    },
+    "summary": {
+      "header": "Podsumowanie",
+      "title": "Sesja zakończona",
+      "duration": "Czas",
+      "setsCompleted": "Ukończone serie",
+      "skipped": "Pominięto: {{count}}",
+      "setsDetail": "Szczegóły serii",
+      "setNumber": "Seria {{n}}",
+      "skippedLabel": "pominięta",
+      "feelingQuestion": "Jak się czułeś podczas aktywności?",
+      "noteLabel": "Notatka (opcjonalnie)",
+      "notePlaceholder": "Możesz zapisać coś dla siebie.",
+      "xpHint": "za ukończoną sesję",
+      "save": "Zapisz sesję",
+      "saving": "Zapisywanie...",
+      "discard": "Odrzuć sesję"
+    },
+    "feeling": {
+      "comfortable": "Komfortowo",
+      "fine": "W porządku",
+      "challenging": "Wymagająco",
+      "stop": "Chcę zakończyć"
+    },
+    "saved": {
+      "title": "Zapisano!",
+      "subtitle": "Twoja sesja została zarejestrowana.",
+      "xpEarned": "Zdobyte doświadczenie",
+      "levelUp": "Nowy poziom",
+      "levelPrefix": "Poziom",
+      "totalXp": "Łącznie XP",
+      "nextLevelAt": "Następny poziom „{{name}}” przy {{xp}} XP",
+      "goDashboard": "Panel główny",
+      "goLibrary": "Biblioteka ćwiczeń"
+    },
+    "errors": {
+      "firestoreNotConfigured": "Baza danych nie jest skonfigurowana. Sprawdź ustawienia Firebase.",
+      "permissionDenied": "Brak uprawnień do zapisu. Sprawdź reguły Firestore.",
+      "generic": "Nie udało się zapisać sesji. Spróbuj ponownie."
     }
   },
   "notFound": {
