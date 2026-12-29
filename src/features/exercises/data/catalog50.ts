@@ -8,21 +8,39 @@ export interface CatalogExercise {
   category: ExerciseCategory;
   equipment: EquipmentType[];
   difficulty: 1 | 2 | 3 | 4 | 5;
-  videoUrl: string;
-  posterUrl: string;
+  videoUrl?: string;
+  posterUrl?: string;
 }
 
-const BASE = 'https://cdn.jsdelivr.net/gh/webmatehq/free-exercise-3d@main/out';
+// ─── Sources ─────────────────────────────────────────────────────
+// webmatehq/free-exercise-3d (CC0)
+const WM = 'https://cdn.jsdelivr.net/gh/webmatehq/free-exercise-3d@main/out';
+// alejacre/open-exercise-animations (CC0)
+const AJ = 'https://cdn.jsdelivr.net/gh/alejacre/open-exercise-animations@main/media';
+// yuhonas/free-exercise-db (public domain) — zdjęcia
+const YD = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises';
+// SportsReflector Open Gym Animations (CC BY 4.0)
+// Wymagana atrybucja: "3D Exercise Animations by SportsReflector (sportsreflector.com) -- CC BY 4.0"
+const SR = 'https://cdn.jsdelivr.net/gh/benjaminpires/sportsreflector-open-gym-animations@main';
 
-function media(id: string) {
+function wm(id: string) {
+  return { videoUrl: `${WM}/${id}.mp4`, posterUrl: `${WM}/${id}.webp` };
+}
+function aj(id: string) {
+  return { videoUrl: `${AJ}/${id}.mp4`, posterUrl: `${AJ}/${id}.jpg` };
+}
+function yd(id: string) {
+  return { posterUrl: `${YD}/${id}/0.jpg` };
+}
+function sr(id: string) {
   return {
-    videoUrl: `${BASE}/${id}.mp4`,
-    posterUrl: `${BASE}/${id}.webp`
+    videoUrl: `${SR}/videos/${id}.mp4`,
+    posterUrl: `${SR}/posters/${id}.jpg`
   };
 }
 
 export const CATALOG_50: CatalogExercise[] = [
-  // ─── Nogi (przysiady, wykroki, izolacja) ────────────────────────
+  // ─── Nogi ───────────────────────────────────────────────────────
   {
     id: 'bodyweight-squat',
     slug: 'bodyweight-squat',
@@ -31,7 +49,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: [],
     difficulty: 2,
-    ...media('bodyweight-squat')
+    ...wm('bodyweight-squat')
   },
   {
     id: 'barbell-back-squat',
@@ -41,7 +59,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['bench'],
     difficulty: 4,
-    ...media('barbell-back-squat')
+    ...wm('barbell-back-squat')
   },
   {
     id: 'barbell-front-squat',
@@ -51,7 +69,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['bench'],
     difficulty: 4,
-    ...media('barbell-front-squat')
+    ...wm('barbell-front-squat')
   },
   {
     id: 'zercher-squat',
@@ -61,7 +79,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['bench'],
     difficulty: 4,
-    ...media('zercher-squat')
+    ...wm('zercher-squat')
   },
   {
     id: 'dumbbell-goblet-squat',
@@ -71,7 +89,17 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['dumbbells'],
     difficulty: 2,
-    ...media('dumbbell-goblet-squat')
+    ...aj('dumbbell-goblet-squat')
+  },
+  {
+    id: 'dumbbell-sumo-squat',
+    slug: 'dumbbell-sumo-squat',
+    namePl: 'Przysiad sumo z hantlem',
+    nameEn: 'Dumbbell sumo squat',
+    category: 'legs',
+    equipment: ['dumbbells'],
+    difficulty: 2,
+    ...aj('dumbbell-sumo-squat')
   },
   {
     id: 'dumbbell-forward-lunge',
@@ -81,7 +109,17 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['dumbbells'],
     difficulty: 2,
-    ...media('dumbbell-forward-lunge')
+    ...wm('dumbbell-forward-lunge')
+  },
+  {
+    id: 'lateral-lunge',
+    slug: 'lateral-lunge',
+    namePl: 'Wykrok boczny',
+    nameEn: 'Lateral lunge',
+    category: 'legs',
+    equipment: [],
+    difficulty: 2,
+    ...aj('lateral-lunge')
   },
   {
     id: 'dumbbell-bulgarian-split-squat',
@@ -91,7 +129,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['dumbbells', 'bench'],
     difficulty: 3,
-    ...media('dumbbell-bulgarian-split-squat')
+    ...wm('dumbbell-bulgarian-split-squat')
   },
   {
     id: 'leg-press',
@@ -101,7 +139,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['machines'],
     difficulty: 2,
-    ...media('leg-press')
+    ...wm('leg-press')
   },
   {
     id: 'leg-extension',
@@ -111,7 +149,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['machines'],
     difficulty: 1,
-    ...media('leg-extension')
+    ...wm('leg-extension')
   },
   {
     id: 'lying-leg-curl',
@@ -121,7 +159,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['machines'],
     difficulty: 1,
-    ...media('lying-leg-curl')
+    ...wm('lying-leg-curl')
   },
   {
     id: 'standing-dumbbell-calf-raise',
@@ -131,10 +169,20 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'legs',
     equipment: ['dumbbells'],
     difficulty: 1,
-    ...media('standing-dumbbell-calf-raise')
+    ...wm('standing-dumbbell-calf-raise')
+  },
+  {
+    id: 'wall-sit',
+    slug: 'wall-sit',
+    namePl: 'Deska przy ścianie',
+    nameEn: 'Wall sit',
+    category: 'legs',
+    equipment: [],
+    difficulty: 1,
+    ...aj('wall-sit')
   },
 
-  // ─── Pośladki (zawias biodrowy) ─────────────────────────────────
+  // ─── Pośladki ───────────────────────────────────────────────────
   {
     id: 'glute-bridge',
     slug: 'glute-bridge',
@@ -143,7 +191,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'glutes',
     equipment: [],
     difficulty: 1,
-    ...media('glute-bridge')
+    ...wm('glute-bridge')
   },
   {
     id: 'barbell-hip-thrust',
@@ -153,7 +201,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'glutes',
     equipment: ['bench'],
     difficulty: 3,
-    ...media('barbell-hip-thrust')
+    ...wm('barbell-hip-thrust')
   },
   {
     id: 'barbell-deadlift',
@@ -163,7 +211,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'glutes',
     equipment: ['bench'],
     difficulty: 4,
-    ...media('barbell-deadlift')
+    ...wm('barbell-deadlift')
   },
   {
     id: 'barbell-romanian-deadlift',
@@ -173,7 +221,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'glutes',
     equipment: ['bench'],
     difficulty: 3,
-    ...media('barbell-romanian-deadlift')
+    ...wm('barbell-romanian-deadlift')
   },
   {
     id: 'dumbbell-stiff-leg-deadlift',
@@ -183,10 +231,30 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'glutes',
     equipment: ['dumbbells'],
     difficulty: 2,
-    ...media('dumbbell-stiff-leg-deadlift')
+    ...wm('dumbbell-stiff-leg-deadlift')
+  },
+  {
+    id: 'single-leg-romanian-deadlift',
+    slug: 'single-leg-romanian-deadlift',
+    namePl: 'Rumuński martwy ciąg jedną nogą',
+    nameEn: 'Single-leg Romanian deadlift',
+    category: 'glutes',
+    equipment: [],
+    difficulty: 3,
+    ...aj('single-leg-romanian-deadlift')
+  },
+  {
+    id: 'barbell-good-morning',
+    slug: 'barbell-good-morning',
+    namePl: 'Dzień dobry ze sztangą',
+    nameEn: 'Barbell good morning',
+    category: 'glutes',
+    equipment: ['bench'],
+    difficulty: 3,
+    ...aj('barbell-good-morning')
   },
 
-  // ─── Klatka piersiowa (wypychanie) ──────────────────────────────
+  // ─── Klatka piersiowa ───────────────────────────────────────────
   {
     id: 'push-up',
     slug: 'push-up',
@@ -195,7 +263,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'chest',
     equipment: [],
     difficulty: 2,
-    ...media('push-up')
+    ...wm('push-up')
   },
   {
     id: 'barbell-bench-press',
@@ -205,7 +273,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'chest',
     equipment: ['bench'],
     difficulty: 3,
-    ...media('barbell-bench-press')
+    ...wm('barbell-bench-press')
   },
   {
     id: 'dumbbell-bench-press',
@@ -215,7 +283,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'chest',
     equipment: ['dumbbells', 'bench'],
     difficulty: 2,
-    ...media('dumbbell-bench-press')
+    ...wm('dumbbell-bench-press')
   },
   {
     id: 'incline-dumbbell-press',
@@ -225,7 +293,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'chest',
     equipment: ['dumbbells', 'bench'],
     difficulty: 3,
-    ...media('incline-dumbbell-press')
+    ...wm('incline-dumbbell-press')
   },
   {
     id: 'dumbbell-fly',
@@ -235,10 +303,10 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'chest',
     equipment: ['dumbbells', 'bench'],
     difficulty: 2,
-    ...media('dumbbell-fly')
+    ...wm('dumbbell-fly')
   },
 
-  // ─── Plecy (przyciąganie) ───────────────────────────────────────
+  // ─── Plecy ──────────────────────────────────────────────────────
   {
     id: 'pull-up',
     slug: 'pull-up',
@@ -247,7 +315,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'back',
     equipment: ['pull-up-bar'],
     difficulty: 4,
-    ...media('pull-up')
+    ...wm('pull-up')
   },
   {
     id: 'chin-up',
@@ -257,7 +325,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'back',
     equipment: ['pull-up-bar'],
     difficulty: 4,
-    ...media('chin-up')
+    ...wm('chin-up')
   },
   {
     id: 'bent-over-barbell-row',
@@ -267,7 +335,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'back',
     equipment: ['bench'],
     difficulty: 3,
-    ...media('bent-over-barbell-row')
+    ...wm('bent-over-barbell-row')
   },
   {
     id: 'seated-cable-row',
@@ -277,7 +345,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'back',
     equipment: ['machines'],
     difficulty: 2,
-    ...media('seated-cable-row')
+    ...wm('seated-cable-row')
   },
   {
     id: 'one-arm-dumbbell-row',
@@ -287,7 +355,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'back',
     equipment: ['dumbbells', 'bench'],
     difficulty: 2,
-    ...media('one-arm-dumbbell-row')
+    ...wm('one-arm-dumbbell-row')
   },
   {
     id: 'wide-grip-lat-pulldown',
@@ -297,7 +365,17 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'back',
     equipment: ['machines'],
     difficulty: 2,
-    ...media('wide-grip-lat-pulldown')
+    ...wm('wide-grip-lat-pulldown')
+  },
+  {
+    id: 'face-pull',
+    slug: 'face-pull',
+    namePl: 'Face pull na wyciągu',
+    nameEn: 'Face pull',
+    category: 'back',
+    equipment: ['machines'],
+    difficulty: 2,
+    ...wm('face-pull')
   },
 
   // ─── Barki ──────────────────────────────────────────────────────
@@ -309,7 +387,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'shoulders',
     equipment: ['dumbbells', 'bench'],
     difficulty: 3,
-    ...media('seated-dumbbell-shoulder-press')
+    ...wm('seated-dumbbell-shoulder-press')
   },
   {
     id: 'standing-military-press',
@@ -319,7 +397,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'shoulders',
     equipment: ['bench'],
     difficulty: 3,
-    ...media('standing-military-press')
+    ...wm('standing-military-press')
   },
   {
     id: 'dumbbell-lateral-raise',
@@ -329,7 +407,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'shoulders',
     equipment: ['dumbbells'],
     difficulty: 1,
-    ...media('dumbbell-lateral-raise')
+    ...wm('dumbbell-lateral-raise')
   },
   {
     id: 'dumbbell-front-raise',
@@ -339,17 +417,17 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'shoulders',
     equipment: ['dumbbells'],
     difficulty: 1,
-    ...media('dumbbell-front-raise')
+    ...wm('dumbbell-front-raise')
   },
   {
-    id: 'face-pull',
-    slug: 'face-pull',
-    namePl: 'Face pull na wyciągu',
-    nameEn: 'Face pull',
+    id: 'dumbbell-rear-delt-fly',
+    slug: 'dumbbell-rear-delt-fly',
+    namePl: 'Rozpiętki w opadzie (tylne barki)',
+    nameEn: 'Dumbbell rear delt fly',
     category: 'shoulders',
-    equipment: ['machines'],
+    equipment: ['dumbbells'],
     difficulty: 2,
-    ...media('face-pull')
+    ...aj('dumbbell-rear-delt-fly')
   },
 
   // ─── Ramiona ────────────────────────────────────────────────────
@@ -361,7 +439,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'arms',
     equipment: ['dumbbells'],
     difficulty: 1,
-    ...media('dumbbell-biceps-curl')
+    ...wm('dumbbell-biceps-curl')
   },
   {
     id: 'barbell-curl',
@@ -371,7 +449,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'arms',
     equipment: ['bench'],
     difficulty: 2,
-    ...media('barbell-curl')
+    ...wm('barbell-curl')
   },
   {
     id: 'hammer-curl',
@@ -381,7 +459,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'arms',
     equipment: ['dumbbells'],
     difficulty: 1,
-    ...media('hammer-curl')
+    ...wm('hammer-curl')
   },
   {
     id: 'triceps-dip',
@@ -391,7 +469,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'arms',
     equipment: ['bench'],
     difficulty: 3,
-    ...media('triceps-dip')
+    ...wm('triceps-dip')
   },
   {
     id: 'triceps-pushdown',
@@ -401,7 +479,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'arms',
     equipment: ['machines'],
     difficulty: 1,
-    ...media('triceps-pushdown')
+    ...wm('triceps-pushdown')
   },
   {
     id: 'skull-crusher',
@@ -411,10 +489,10 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'arms',
     equipment: ['bench'],
     difficulty: 2,
-    ...media('skull-crusher')
+    ...wm('skull-crusher')
   },
 
-  // ─── Core / stabilizacja ────────────────────────────────────────
+  // ─── Core ───────────────────────────────────────────────────────
   {
     id: 'plank',
     slug: 'plank',
@@ -423,7 +501,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'core',
     equipment: [],
     difficulty: 1,
-    ...media('plank')
+    ...wm('plank')
   },
   {
     id: 'side-plank',
@@ -433,7 +511,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'core',
     equipment: [],
     difficulty: 2,
-    ...media('side-plank')
+    ...wm('side-plank')
   },
   {
     id: 'crunch',
@@ -443,7 +521,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'core',
     equipment: [],
     difficulty: 1,
-    ...media('crunch')
+    ...wm('crunch')
   },
   {
     id: 'hanging-leg-raise',
@@ -453,7 +531,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'core',
     equipment: ['pull-up-bar'],
     difficulty: 4,
-    ...media('hanging-leg-raise')
+    ...wm('hanging-leg-raise')
   },
   {
     id: 'lying-leg-raise',
@@ -463,17 +541,17 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'core',
     equipment: [],
     difficulty: 1,
-    ...media('lying-leg-raise')
+    ...wm('lying-leg-raise')
   },
   {
-    id: 'mountain-climber',
-    slug: 'mountain-climber',
-    namePl: 'Wspinaczka w podporze',
-    nameEn: 'Mountain climber',
+    id: 'bird-dog',
+    slug: 'bird-dog',
+    namePl: 'Ptak-pies (stabilizacja)',
+    nameEn: 'Bird dog',
     category: 'core',
     equipment: [],
     difficulty: 2,
-    ...media('mountain-climber')
+    ...aj('bird-dog')
   },
 
   // ─── Całe ciało / kondycja ──────────────────────────────────────
@@ -485,7 +563,7 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'full-body',
     equipment: ['kettlebell'],
     difficulty: 3,
-    ...media('kettlebell-swing')
+    ...yd('One-Arm_Kettlebell_Swings')
   },
   {
     id: 'burpee',
@@ -495,6 +573,16 @@ export const CATALOG_50: CatalogExercise[] = [
     category: 'full-body',
     equipment: [],
     difficulty: 3,
-    ...media('burpee')
+    ...sr('bw-burpee')
+  },
+  {
+    id: 'mountain-climber',
+    slug: 'mountain-climber',
+    namePl: 'Wspinaczka w podporze',
+    nameEn: 'Mountain climber',
+    category: 'full-body',
+    equipment: [],
+    difficulty: 2,
+    ...aj('mountain-climber')
   }
 ];
