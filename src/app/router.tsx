@@ -15,81 +15,36 @@ import { ExerciseDetailPage } from '@/features/exercises/ExerciseDetailPage';
 import { SessionFlowPage } from '@/features/sessions/SessionFlowPage';
 import { ProgressPage } from '@/features/progress/ProgressPage';
 import { ProfilePage } from '@/features/profile/ProfilePage';
+import { AboutPage } from '@/features/static/AboutPage';
+import { TermsPage } from '@/features/static/TermsPage';
+import { PrivacyPage } from '@/features/static/PrivacyPage';
+import { DisclaimerPage } from '@/features/static/DisclaimerPage';
 import { NotFoundPage } from '@/features/not-found/NotFoundPage';
 
 export function AppRouter() {
   return (
     <HashRouter>
       <Routes>
-        {/* Publiczne */}
         <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
+        <Route path="/register" element={<PublicOnlyRoute><RegisterPage /></PublicOnlyRoute>} />
+        <Route path="/reset" element={<PublicOnlyRoute><ResetPasswordPage /></PublicOnlyRoute>} />
+        <Route path="/onboarding" element={<ProtectedRoute><OnboardingPage /></ProtectedRoute>} />
+        <Route path="/workouts/session/:exerciseId" element={<ProtectedRoute><OnboardingGate><SessionFlowPage /></OnboardingGate></ProtectedRoute>} />
 
-        <Route
-          path="/login"
-          element={
-            <PublicOnlyRoute>
-              <LoginPage />
-            </PublicOnlyRoute>
-          }
-        />
-        <Route
-          path="/register"
-          element={
-            <PublicOnlyRoute>
-              <RegisterPage />
-            </PublicOnlyRoute>
-          }
-        />
-        <Route
-          path="/reset"
-          element={
-            <PublicOnlyRoute>
-              <ResetPasswordPage />
-            </PublicOnlyRoute>
-          }
-        />
-
-        {/* Onboarding — wymaga auth, bez AppLayout */}
-        <Route
-          path="/onboarding"
-          element={
-            <ProtectedRoute>
-              <OnboardingPage />
-            </ProtectedRoute>
-          }
-        />
-
-        {/* Session — pełnoekranowy tryb, bez AppLayout */}
-        <Route
-          path="/workouts/session/:exerciseId"
-          element={
-            <ProtectedRoute>
-              <OnboardingGate>
-                <SessionFlowPage />
-              </OnboardingGate>
-            </ProtectedRoute>
-          }
-        />
-
-        {/* Chronione + onboarding gate + AppLayout */}
-        <Route
-          element={
-            <ProtectedRoute>
-              <OnboardingGate>
-                <AppLayout />
-              </OnboardingGate>
-            </ProtectedRoute>
-          }
-        >
+        <Route element={<ProtectedRoute><OnboardingGate><AppLayout /></OnboardingGate></ProtectedRoute>}>
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/workouts" element={<WorkoutsPage />} />
           <Route path="/discover" element={<DiscoverPage />} />
           <Route path="/exercises/:id" element={<ExerciseDetailPage />} />
           <Route path="/progress" element={<ProgressPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/disclaimer" element={<DisclaimerPage />} />
         </Route>
 
-        {/* 404 */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </HashRouter>
