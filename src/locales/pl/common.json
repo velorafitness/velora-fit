@@ -288,4 +288,79 @@
       "noEquipment": "Bez sprzętu",
       "homeFriendly": "W domu",
       "noJump": "Bez podskoków",
-      "
+      "clear": "Wyczyść filtry"
+    },
+    "categories": {
+      "label": "Kategorie",
+      "all": "Wszystkie",
+      "legs": "Nogi",
+      "legsDesc": "Przysiady, wykroki, ruchy dolnej części ciała.",
+      "glutes": "Pośladki",
+      "glutesDesc": "Mosty, hip thrusty, aktywacja pośladków.",
+      "chest": "Klatka piersiowa",
+      "chestDesc": "Ruchy wypychania.",
+      "back": "Plecy",
+      "backDesc": "Ruchy przyciągania.",
+      "shoulders": "Barki",
+      "shouldersDesc": "Ruchy ramion.",
+      "arms": "Ramiona",
+      "armsDesc": "Biceps, triceps, przedramiona.",
+      "core": "Brzuch i stabilizacja",
+      "coreDesc": "Kontrola tułowia i stabilizacja.",
+      "fullBody": "Całe ciało",
+      "fullBodyDesc": "Ruchy angażujące całe ciało.",
+      "mobility": "Mobilność",
+      "mobilityDesc": "Swoboda ruchu i zakres.",
+      "conditioning": "Kondycja",
+      "conditioningDesc": "Wytrzymałość i wydolność."
+    },
+    "difficulty": {
+      "level1": "Wprowadzenie",
+      "level2": "Podstawowy",
+      "level3": "Średni",
+      "level4": "Zaawansowany",
+      "level5": "Specjalistyczny"
+    },
+    "impact": {
+      "low": "Niski wpływ",
+      "medium": "Średni wpływ",
+      "high": "Wysoki wpływ"
+    },
+    "reviewStatus": {
+      "draft": "Szkic",
+      "pendingReview": "Do recenzji",
+      "approved": "Zatwierdzone",
+      "archived": "Zarchiwizowane"
+    },
+    "badges": {
+      "noEquipment": "Bez sprzętu"
+    },
+    "card": {
+      "viewDetails": "Zobacz szczegóły"
+    },
+    "detail": {
+      "back": "Wróć do biblioteki",
+      "draftHint": "materiał roboczy — niezatwierdzony do publikacji",
+      "howTo": "Jak wykonać",
+      "commonMistakes": "Najczęstsze błędy",
+      "breathing": "Oddychanie",
+      "safety": "Bezpieczeństwo",
+      "muscles": "Pracujące mięśnie",
+      "primaryMuscles": "Główne",
+      "secondaryMuscles": "Pomocnicze",
+      "notFound": {
+        "title": "Nie znaleziono ćwiczenia",
+        "body": "To ćwiczenie nie istnieje w bibliotece."
+      }
+    },
+    "media": {
+      "placeholder": "Ilustracja w przygotowaniu",
+      "attribution": "Grafika: {{source}} ({{license}})"
+    }
+  },
+  "notFound": {
+    "title": "Nie znaleziono strony",
+    "body": "Ten adres nie istnieje w aplikacji.",
+    "back": "Wróć na start"
+  }
+}
