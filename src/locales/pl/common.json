@@ -13,7 +13,7 @@
     "continue": "Kontynuuj",
     "haveAccount": "Mam już konto?",
     "signIn": "Zaloguj się",
-    "previewNote": "To jest v0.4. Kolejne moduły pojawią się wkrótce."
+    "previewNote": "To jest v0.5. Kolejne moduły pojawią się wkrótce."
   },
   "dashboard": {
     "greetingMorning": "Dzień dobry",
@@ -21,6 +21,12 @@
     "greetingEvening": "Dobry wieczór",
     "headline": "Czas na rozwój.",
     "subline": "Małe kroki mają znaczenie.",
+    "exploreLibrary": {
+      "eyebrow": "Biblioteka ćwiczeń",
+      "title": "Odkrywaj ćwiczenia",
+      "body": "Przeglądaj ćwiczenia i buduj swój rytm we własnym tempie.",
+      "cta": "Otwórz bibliotekę"
+    },
     "placeholderTitle": "Panel główny w budowie",
     "placeholderBody": "Tu pojawi się następny trening, seria aktywności, XP i skróty."
   },
@@ -32,9 +38,7 @@
   },
   "discover": {
     "title": "Odkrywaj",
-    "subtitle": "Biblioteka ćwiczeń, technika i wiedza.",
-    "placeholderTitle": "Sekcja odkrywania w budowie",
-    "placeholderBody": "Wkrótce: biblioteka ćwiczeń, artykuły i wyszukiwarka."
+    "subtitle": "Biblioteka ćwiczeń, technika i wiedza."
   },
   "progress": {
     "title": "Postępy",
@@ -263,9 +267,25 @@
       "generic": "Nie udało się zapisać. Spróbuj ponownie."
     }
   },
-  "notFound": {
-    "title": "Nie znaleziono strony",
-    "body": "Ten adres nie istnieje w aplikacji.",
-    "back": "Wróć na start"
-  }
-}
+  "exercises": {
+    "library": {
+      "title": "Biblioteka ćwiczeń",
+      "subtitle": "Znajdź ruch, który pasuje do Twojego dnia.",
+      "results": "{{count}} ćwiczeń",
+      "resultsFiltered": "{{visible}} z {{total}} ćwiczeń",
+      "empty": {
+        "title": "Brak wyników",
+        "body": "Nie znaleziono ćwiczeń spełniających wybrane kryteria. Spróbuj zmienić filtry."
+      }
+    },
+    "search": {
+      "placeholder": "Szukaj ćwiczeń...",
+      "clear": "Wyczyść wyszukiwanie"
+    },
+    "filters": {
+      "label": "Filtry",
+      "beginnerFriendly": "Dla początkujących",
+      "noEquipment": "Bez sprzętu",
+      "homeFriendly": "W domu",
+      "noJump": "Bez podskoków",
+      "
