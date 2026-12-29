@@ -34,6 +34,48 @@ export function SiteFooter() {
             © {new Date().getFullYear()} VELORA FIT
           </p>
         </div>
+
+        <div className="mt-6 pt-4 border-t border-border/50 text-center">
+          <p className="text-[10px] text-muted/60 leading-relaxed">
+            3D Exercise Animations by{' '}
+            <a
+              href="https://sportsreflector.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-muted"
+            >
+              SportsReflector
+            </a>{' '}
+            (sportsreflector.com) — CC BY 4.0. Other media:{' '}
+            <a
+              href="https://github.com/webmatehq/free-exercise-3d"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-muted"
+            >
+              free-exercise-3d
+            </a>{' '}
+            (CC0),{' '}
+            <a
+              href="https://github.com/alejacre/open-exercise-animations"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-muted"
+            >
+              open-exercise-animations
+            </a>{' '}
+            (CC0),{' '}
+            <a
+              href="https://github.com/yuhonas/free-exercise-db"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-muted"
+            >
+              free-exercise-db
+            </a>{' '}
+            (public domain).
+          </p>
+        </div>
       </div>
     </footer>
   );
