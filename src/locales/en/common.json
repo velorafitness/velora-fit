@@ -13,7 +13,7 @@
     "continue": "Continue",
     "haveAccount": "Already have an account?",
     "signIn": "Sign in",
-    "previewNote": "This is v0.4. More modules coming soon."
+    "previewNote": "This is v0.5. More modules coming soon."
   },
   "dashboard": {
     "greetingMorning": "Good morning",
@@ -21,6 +21,12 @@
     "greetingEvening": "Good evening",
     "headline": "Time to grow.",
     "subline": "Small steps matter.",
+    "exploreLibrary": {
+      "eyebrow": "Exercise Library",
+      "title": "Explore exercises",
+      "body": "Browse exercises and build your own rhythm at your pace.",
+      "cta": "Open library"
+    },
     "placeholderTitle": "Dashboard under construction",
     "placeholderBody": "Next workout, streak, XP and shortcuts will appear here."
   },
@@ -32,9 +38,7 @@
   },
   "discover": {
     "title": "Discover",
-    "subtitle": "Exercise library, technique and knowledge.",
-    "placeholderTitle": "Discover section under construction",
-    "placeholderBody": "Coming soon: exercise library, articles and search."
+    "subtitle": "Exercise library, technique and knowledge."
   },
   "progress": {
     "title": "Progress",
@@ -261,6 +265,97 @@
       "networkError": "No internet connection.",
       "sessionExpired": "Session expired. Please sign in again.",
       "generic": "Could not save. Try again."
+    }
+  },
+  "exercises": {
+    "library": {
+      "title": "Exercise Library",
+      "subtitle": "Find movement that fits your day.",
+      "results": "{{count}} exercises",
+      "resultsFiltered": "{{visible}} of {{total}} exercises",
+      "empty": {
+        "title": "No results",
+        "body": "No exercises match the selected filters. Try changing them."
+      }
+    },
+    "search": {
+      "placeholder": "Search exercises...",
+      "clear": "Clear search"
+    },
+    "filters": {
+      "label": "Filters",
+      "beginnerFriendly": "Beginner friendly",
+      "noEquipment": "No equipment",
+      "homeFriendly": "At home",
+      "noJump": "No jumps",
+      "clear": "Clear filters"
+    },
+    "categories": {
+      "label": "Categories",
+      "all": "All",
+      "legs": "Legs",
+      "legsDesc": "Squats, lunges, lower body movements.",
+      "glutes": "Glutes",
+      "glutesDesc": "Bridges, hip thrusts, glute activation.",
+      "chest": "Chest",
+      "chestDesc": "Pushing movements.",
+      "back": "Back",
+      "backDesc": "Pulling movements.",
+      "shoulders": "Shoulders",
+      "shouldersDesc": "Arm movements.",
+      "arms": "Arms",
+      "armsDesc": "Biceps, triceps, forearms.",
+      "core": "Core & stability",
+      "coreDesc": "Torso control and stability.",
+      "fullBody": "Full body",
+      "fullBodyDesc": "Movements engaging the whole body.",
+      "mobility": "Mobility",
+      "mobilityDesc": "Range of motion and flexibility.",
+      "conditioning": "Conditioning",
+      "conditioningDesc": "Endurance and stamina."
+    },
+    "difficulty": {
+      "level1": "Introduction",
+      "level2": "Basic",
+      "level3": "Intermediate",
+      "level4": "Advanced",
+      "level5": "Specialist"
+    },
+    "impact": {
+      "low": "Low impact",
+      "medium": "Medium impact",
+      "high": "High impact"
+    },
+    "reviewStatus": {
+      "draft": "Draft",
+      "pendingReview": "Pending review",
+      "approved": "Approved",
+      "archived": "Archived"
+    },
+    "badges": {
+      "noEquipment": "No equipment"
+    },
+    "card": {
+      "viewDetails": "View details"
+    },
+    "detail": {
+      "back": "Back to library",
+      "draftHint": "work-in-progress — not approved for publication",
+      "howTo": "How to perform",
+      "commonMistakes": "Common mistakes",
+      "breathing": "Breathing",
+      "safety": "Safety",
+      "muscles": "Muscles worked",
+      "primaryMuscles": "Primary",
+      "secondaryMuscles": "Secondary",
+      "notFound": {
+        "title": "Exercise not found",
+        "body": "This exercise does not exist in the library."
+      }
+    },
+    "media": {
+      "placeholder": "Illustration coming soon",
+      "attribution": "Graphics: {{source}} ({{license}})"
     }
   },
   "notFound": {
