@@ -2,25 +2,27 @@ import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
 import type { ExerciseFilterState } from '../types';
 
+type FilterKey =
+  | 'noEquipment'
+  | 'homeFriendly'
+  | 'noJump'
+  | 'beginnerFriendly'
+  | 'favoritesOnly'
+  | 'recentOnly';
+
 interface FilterChipsProps {
   filters: ExerciseFilterState;
-  onToggle: (
-    key: 'noEquipment' | 'homeFriendly' | 'noJump' | 'beginnerFriendly'
-  ) => void;
+  onToggle: (key: FilterKey) => void;
   onClearAll: () => void;
 }
 
-const FILTERS: {
-  key: keyof Pick<
-    ExerciseFilterState,
-    'noEquipment' | 'homeFriendly' | 'noJump' | 'beginnerFriendly'
-  >;
-  labelKey: string;
-}[] = [
+const FILTERS: { key: FilterKey; labelKey: string }[] = [
   { key: 'beginnerFriendly', labelKey: 'exercises.filters.beginnerFriendly' },
   { key: 'noEquipment', labelKey: 'exercises.filters.noEquipment' },
   { key: 'homeFriendly', labelKey: 'exercises.filters.homeFriendly' },
-  { key: 'noJump', labelKey: 'exercises.filters.noJump' }
+  { key: 'noJump', labelKey: 'exercises.filters.noJump' },
+  { key: 'favoritesOnly', labelKey: 'exercises.filters.favorites' },
+  { key: 'recentOnly', labelKey: 'exercises.filters.recent' }
 ];
 
 export function FilterChips({
@@ -30,11 +32,7 @@ export function FilterChips({
 }: FilterChipsProps) {
   const { t } = useTranslation();
 
-  const activeCount =
-    (filters.noEquipment ? 1 : 0) +
-    (filters.homeFriendly ? 1 : 0) +
-    (filters.noJump ? 1 : 0) +
-    (filters.beginnerFriendly ? 1 : 0);
+  const activeCount = FILTERS.filter((f) => filters[f.key]).length;
 
   return (
     <div className="flex flex-wrap items-center gap-2">
