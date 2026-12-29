@@ -90,7 +90,11 @@ export const gluteBridge: Exercise = {
   alternativeIds: [],
 
   media: {
-    mediaStatus: 'missing'
+    thumbnailUrl:
+      'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/Butt_Lift_Bridge/0.jpg',
+    mediaStatus: 'draft',
+    source: 'free-exercise-db',
+    license: 'public-domain'
   },
 
   tags: [
